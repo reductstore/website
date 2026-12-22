@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./styles.module.css";
 
 const stats = [
-  { value: "60k+", description: "downloads" },
+  { value: "200k+", description: "downloads" },
   { value: "100+", description: "production deployments" },
   { value: "1+ PB", description: "time-indexed data managed" },
   { value: "99.99%", description: "uptime across production deployments" },
@@ -12,7 +12,7 @@ const stats = [
   },
   { value: "15x", description: "faster reads for 100 KB records than MinIO" },
   { value: "35%", description: "lower storage cost than Foxglove" },
-  { value: "4+", description: "years of active development" },
+  { value: "5+", description: "years of active development" },
 ];
 
 function HomepageStats() {
