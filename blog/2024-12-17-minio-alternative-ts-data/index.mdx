@@ -59,18 +59,18 @@ Each of the features above help to ensure that when dealing with time series dat
 
 Now that we've looked at the how, let's see the results! In recent performance tests conducted, comparing MinIO vs ReductStore head-to-head for performance when handling time series blob storage data, ReductStore consistently out-performed MinIO.
 
-For our head to head matchup, we first set MinIO with two functions: one to write and the other to read `BLOB_COUNT` blobs of `BLOB_SIZE`. Because MinIO does not currently have an API for pattern-based queries, it has to query the entire database to find a particular object. So when ReductStore is configured to handle the same data, with the capacity to filter for particular parameters, and to batch data for faster ingestion, we saw [**performance gains up to 1629% for write operations, and over 8000% for read operations**](/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio#results) at small blob sizes (1KB). Consistently better performance was seen (though with smaller margins) at larger blob sizes, culminating with a test of a 1MB blob size. Even at this blob size, Reductstore performed 936% faster for write operations, and 291% faster for read operations. These results were achieved with no optimizations to basic functionality.
+For our head to head matchup, we first set MinIO with two functions: one to write and the other to read `BLOB_COUNT` blobs of `BLOB_SIZE`. Because MinIO does not currently have an API for pattern-based queries, it has to query the entire database to find a particular object. So when ReductStore is configured to handle the same data, with the capacity to filter for particular parameters, and to batch data for faster ingestion, we saw [**performance gains up to 1530% for write operations, and over 8000% for read operations**](/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio#results) at small blob sizes (1KB). Consistently better performance was seen (though with smaller margins) at larger blob sizes, culminating with a test of a 1MB blob size. Even at this blob size, Reductstore performed 838% faster for write operations, and 191% faster for read operations. These results were achieved with no optimizations to basic functionality.
 
 | Blob Size | Operation | Minio, blob/s | ReductStore, blob/s | ReducStore, % |
 | --------- | --------- | ------------- | ------------------- | ------------- |
-| 1 KB      | Write     | 614           | 9256                | 1400 %        |
-|           | Read      | 724           | 60159               | 8310 %        |
-| 10 KB     | Write     | 570           | 9290                | 1629 %        |
-|           | Read      | 632           | 38996               | 6170 %        |
-| 100 KB    | Write     | 422           | 5434                | 1288 %        |
-|           | Read      | 690           | 10703               | 1552 %        |
-| 1 MB      | Write     | 104           | 975                 | 936 %         |
-|           | Read      | 474           | 1380                | 291 %         |
+| 1 KB      | Write     | 614           | 9256                | +1407%        |
+|           | Read      | 724           | 60159               | +8209%        |
+| 10 KB     | Write     | 570           | 9290                | +1530%        |
+|           | Read      | 632           | 38996               | +6070%        |
+| 100 KB    | Write     | 422           | 5434                | +1188%        |
+|           | Read      | 690           | 10703               | +1451%        |
+| 1 MB      | Write     | 104           | 975                 | +838%         |
+|           | Read      | 474           | 1380                | +191%         |
 
 It is worth noting that with partnerships and combined solutions MinIO might very well be able to compete with these results. However, such solutions would require significant development and testing, without the guarantee of similar results. There may be situations in which MinIO performs as well or better, particularly with partner-assisted solutions. However, in its native form, and for time-series or pattern-based data, there is no question which solution comes out on top.
 
