@@ -224,10 +224,10 @@ The script displays results for the specified `BLOB_SIZE` and `SIZE_COUNT`. On m
 |            | Read      | 10241               | 42322               | +313%          |
 | 100 KB     | Write     | 491                 | 5026                | +924%          |
 |            | Read      | 1602                | 11244               | +603%          |
-| 1 MB       | Write     | 56                  | 898                 | +1604%         |
+| 1 MB       | Write     | 56                  | 898                 | +1504%         |
 |            | Read      | 173                 | 1336                | +671%          |
 
-Based on the benchmark results, ReductStore outperforms TimescaleDB in both write and read operations. The performance difference increases with the blob size, reaching up to 1604% for writing and 671% for reading 1MB blobs. This is due to the fact that ReductStore is optimized for storing and retrieving blobs, while TimescaleDB is designed for structured data and complex queries.
+Based on the benchmark results, ReductStore outperforms TimescaleDB in both write and read operations. The performance difference increases with the blob size, reaching up to 1504% for writing and 671% for reading 1MB blobs. This is due to the fact that ReductStore is optimized for storing and retrieving blobs, while TimescaleDB is designed for structured data and complex queries.
 
 ## Other Considerations
 
