@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 772 454" width="100%" height="100%">
+  <defs>
+    <style>
+      :root {
+        --card-bg: #FFFFFF;
+        --card-brand: #2B0548;
+        --brand-line: #2B0548;
+        --card-accent: #DB817B;
+        --card-stroke: #333333;
+        --text-main: #333333;
+        --text-muted: #666666;
+        --text-inverse: #FFFFFF;
+        --line: #333333;
+        --zone: #F7F4FA;
+        --label-a: #D5E8D4;
+        --label-a-stroke: #82B366;
+        --label-b: #E1D5E7;
+        --label-b-stroke: #9673A6;
+        --label-c: #F8CECC;
+        --label-c-stroke: #B85450;
+      }
+
+      text {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        white-space: pre;
+      }
+
+      .card-standard { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 2; }
+      .card-brand { fill: var(--card-brand); stroke: var(--card-stroke); stroke-width: 2; }
+      .card-brand-frame { fill: var(--card-bg); stroke: var(--brand-line); stroke-width: 2; }
+      .card-accent { fill: var(--card-accent); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .card-plain { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .zone { fill: var(--zone); stroke: var(--card-stroke); stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .hatch { fill: url(#hatch); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .hatch-line { stroke: var(--line); stroke-width: 1.5; }
+      .record { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 1; }
+      .label-a { fill: var(--label-a); stroke: var(--label-a-stroke); }
+      .label-b { fill: var(--label-b); stroke: var(--label-b-stroke); }
+      .label-c { fill: var(--label-c); stroke: var(--label-c-stroke); }
+      .dot { fill: var(--text-muted); }
+
+      .text-zone { font-weight: 700; font-size: 15px; fill: var(--text-main); }
+      .text-title { font-weight: 600; font-size: 18px; fill: var(--text-main); }
+      .text-title-inverse { font-weight: 600; font-size: 18px; fill: var(--text-inverse); }
+      .text-title-brand { font-weight: 700; font-size: 18px; fill: var(--brand-line); }
+      .text-item-brand { font-weight: 700; font-size: 15px; fill: var(--brand-line); }
+      .text-item { font-weight: 600; font-size: 15px; fill: var(--text-main); }
+      .text-item-inverse { font-weight: 600; font-size: 15px; fill: var(--text-inverse); }
+      .text-subtitle { font-size: 14px; fill: var(--text-muted); }
+      .text-subtitle-inverse { font-size: 14px; fill: var(--text-inverse); }
+      .text-bullet { font-size: 15px; fill: var(--text-main); }
+      .text-bullet-inverse { font-size: 15px; fill: var(--text-inverse); }
+      .text-label { font-size: 13px; fill: var(--text-muted); }
+      .text-label-strong { font-size: 13px; font-weight: 700; fill: var(--text-main); }
+      .text-label-inverse { font-size: 13px; fill: var(--text-inverse); }
+      .text-note { font-size: 13px; font-style: italic; fill: var(--text-muted); }
+
+      .connector { stroke: var(--line); stroke-width: 2; fill: none; }
+      .link { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+      .guide { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+      .arrow-head { fill: var(--line); }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head" />
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" class="hatch-line" />
+    </pattern>
+  </defs>
+  <rect x="0" y="140" width="332" height="152" rx="26" class="zone" />
+  <rect x="420" y="140" width="332" height="152" rx="26" class="zone" />
+  <rect x="256" y="0" width="240" height="66" rx="22" class="card-standard" />
+  <text x="376" y="27" class="text-title" text-anchor="middle">Load balancer</text>
+  <text x="376" y="51" class="text-subtitle mono" text-anchor="middle">GET /api/v1/ready</text>
+  <text x="20" y="166" class="text-zone" text-anchor="start">Primary node</text>
+  <text x="20" y="186" class="text-label mono" text-anchor="start">RS_INSTANCE_ROLE=PRIMARY</text>
+  <rect x="36" y="206" width="228" height="64" rx="15" class="card-brand" />
+  <text x="150" y="235" class="text-item-inverse" text-anchor="middle">ReductStore</text>
+  <text x="150" y="254" class="text-label-inverse mono" text-anchor="middle">active writer</text>
+  <text x="440" y="166" class="text-zone" text-anchor="start">Secondary node</text>
+  <text x="440" y="186" class="text-label mono" text-anchor="start">RS_INSTANCE_ROLE=SECONDARY</text>
+  <rect x="488" y="206" width="228" height="64" rx="15" class="card-brand" />
+  <text x="602" y="235" class="text-item-inverse" text-anchor="middle">ReductStore</text>
+  <text x="602" y="254" class="text-label-inverse mono" text-anchor="middle">standby</text>
+  <path d="M358,66 L358,238 L268,238" class="connector" marker-end="url(#arrow)" />
+  <text x="346" y="108" class="text-label" text-anchor="end">traffic</text>
+  <path d="M394,66 L394,238 L484,238" class="link" marker-end="url(#arrow)" />
+  <text x="406" y="108" class="text-label" text-anchor="start">health check</text>
+  <rect x="226" y="368" width="300" height="66" rx="22" class="card-accent" />
+  <text x="376" y="395" class="text-title-inverse" text-anchor="middle">Shared storage</text>
+  <text x="376" y="419" class="text-subtitle-inverse" text-anchor="middle">data and lock file</text>
+  <path d="M150,274 L150,401 L222,401" class="connector" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="162" y="338" class="text-label" text-anchor="start">writes, refreshes lock</text>
+  <path d="M602,274 L602,401 L530,401" class="link" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="590" y="338" class="text-label" text-anchor="end">watches the lock</text>
+</svg>
