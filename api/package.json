@@ -1,0 +1,16 @@
+{
+  "name": "reduct-website-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Azure Functions behind the website forms",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
