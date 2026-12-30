@@ -75,9 +75,9 @@
 }
 
 .scene {
-  max-width: 600px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 1.75rem 1.75rem 1.25rem;
+  padding: 1.25rem 1.25rem 1rem;
 }
 
 .stageText {

@@ -91,20 +91,20 @@ function HomepageHeader() {
           </Link>
         </div>
         <p className={styles.heroOpen}>Open source · Apache 2.0</p>
-        <picture>
-          <source
-            media="(prefers-reduced-motion: reduce)"
-            srcSet={useBaseUrl("/img/landing/hero-reduct-still.svg")}
-          />
-          <img
-            className={styles.heroPicture}
-            src={useBaseUrl("/img/landing/hero-reduct.svg")}
-            alt="A small robot drives to a robot arm, gets a record, brings it back to the ReductStore rack and lifts it into an empty slot"
-            width={1200}
-            height={400}
-          />
-        </picture>
       </div>
+      <picture>
+        <source
+          media="(prefers-reduced-motion: reduce)"
+          srcSet={useBaseUrl("/img/landing/hero-reduct-still.svg")}
+        />
+        <img
+          className={styles.heroPicture}
+          src={useBaseUrl("/img/landing/hero-reduct.svg")}
+          alt="A small robot drives to a robot arm, gets a record, brings it back to the ReductStore rack and lifts it into an empty slot"
+          width={1200}
+          height={400}
+        />
+      </picture>
     </header>
   );
 }
