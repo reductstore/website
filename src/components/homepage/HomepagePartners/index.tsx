@@ -22,6 +22,7 @@ function HomepagePartners() {
     <section className={styles.partners}>
       {partners.map((partner) => (
         <img
+          key={partner.alt}
           src={partner.image}
           alt={partner.alt}
           className={styles.partnerImage}

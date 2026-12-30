@@ -2,10 +2,11 @@ import React from "react";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 
 type TeamMemberCardProps = {
   name: string;
-  role: string;
+  role?: string;
   image: string;
   author: string;
   linkedin: string;
@@ -27,7 +28,7 @@ export default function TeamMemberCard({
       }}
     >
       <img
-        src={`/img/team/${image}`}
+        src={useBaseUrl(`/img/team/${image}`)}
         alt={name}
         style={{
           borderRadius: "50%",
@@ -42,13 +43,14 @@ export default function TeamMemberCard({
             {name}
           </strong>
         </Link>
-        <div>{role}</div>
+        {role && <div>{role}</div>}
         <div style={{ marginTop: "0.3rem" }}>
           <a
             href={linkedin}
             target="_blank"
             rel="noopener noreferrer"
             style={{ marginRight: "0.5rem" }}
+            aria-label={`${name} on LinkedIn`}
           >
             <FontAwesomeIcon icon={faLinkedin} style={{ fontSize: "20px" }} />
           </a>

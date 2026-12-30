@@ -30,7 +30,7 @@ export default function FooterLinkItem({ item }) {
         return <FontAwesomeIcon icon={faLinkedin} style={IconSize} />;
       case "Discord":
         return <FontAwesomeIcon icon={faDiscord} style={IconSize} />;
-      case "Discourse":
+      case "Community":
         return <FontAwesomeIcon icon={faDiscourse} style={IconSize} />;
       case "YouTube":
         return <FontAwesomeIcon icon={faYoutube} style={IconSize} />;

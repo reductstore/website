@@ -186,7 +186,7 @@
 }
 
 .comparisonSection {
-  margin: 0 0 4em;
+  margin: 0;
 }
 
 .comparisonSection h1 {
@@ -206,7 +206,7 @@
 .comparisonTable th,
 .comparisonTable td {
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--reduct-line);
   text-align: center;
   vertical-align: middle;
 }
@@ -227,6 +227,7 @@
 }
 
 .comparisonTable .categoryHeader {
+  scroll-margin-top: 5rem;
   background-color: transparent;
 }
 
@@ -317,5 +318,29 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner {
     animation-duration: 2s;
+  }
+}
+
+/* On a phone all three plans fit next to each other. */
+@media (max-width: 700px) {
+  .comparisonTable {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  .comparisonTable th,
+  .comparisonTable td {
+    padding: 0.6rem 0.3rem;
+    overflow-wrap: anywhere;
+    hyphens: none;
+  }
+
+  .comparisonTable thead th {
+    font-size: 0.7rem;
+    overflow-wrap: normal;
+  }
+
+  .comparisonTable th:first-child {
+    width: 34%;
   }
 }

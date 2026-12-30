@@ -91,6 +91,25 @@ test("license: €15 and $18 per TB per month, 1 TB minimum", () => {
   );
 });
 
+test("license: one instance is free up to 1 TB, above it all data is billed", () => {
+  const tenUnits = { ...oneStream, units: 10 };
+  const license = (tb, instances) => {
+    const full = { hotPercent: 100, hotDays: 30, coldPercent: 0, coldDays: 0 };
+    const recorded = calculateWorkload(tenUnits, full).retainedTb;
+    const result = compare(
+      tenUnits,
+      { ...full, hotPercent: (100 * tb) / recorded },
+      { ...config({ currency: "EUR" }), instances, telemetryCompression: 1 },
+    );
+    return result.reduct.components.find(
+      (c) => c.label === "ReductStore license",
+    ).amountYear;
+  };
+  close(license(0.9, 1), 0);
+  close(license(0.9, 2), 12 * 15);
+  close(license(1.2, 1), 12 * 18);
+});
+
 test("hot and cold data: recorded × share × days / 30", () => {
   const w = calculateWorkload(oneStream, {
     hotPercent: 50,
@@ -483,10 +502,10 @@ test("in the cloud, every example is cheaper than every competitor", () => {
   assert.deepEqual(
     PRESETS.map((p) => [p.id, p.competitor]),
     [
-      ["mobile-robot", "foxglove"],
-      ["autonomous-vehicle", "foxglove"],
-      ["drone", "foxglove"],
-      ["industrial-robot", "foxglove"],
+      ["mobile-robot", "timescale"],
+      ["autonomous-vehicle", "timescale"],
+      ["drone", "timescale"],
+      ["industrial-robot", "timescale"],
       ["vibration", "timescale"],
       ["plc", "timescale"],
       ["computer-vision", "timescale"],

@@ -68,7 +68,7 @@ const TerminalAnimation = ({
         [],
         [
           " Status:     \x1b[1m\x1b[32mOk\x1b[0m\x1b[0m",
-          " Version:    \x1b[1m\x1b[34m1.9.2\x1b[0m\x1b[0m",
+          " Version:    \x1b[1m\x1b[34m1.21.0\x1b[0m\x1b[0m",
           " Uptime:     \x1b[1m\x1b[34m3\x1b[0m week(s)\x1b[0m",
         ],
         [

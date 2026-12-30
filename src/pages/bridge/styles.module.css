@@ -1,0 +1,7 @@
+/* A white panel. The road of the scene ends at its edge. */
+.scene {
+  overflow: hidden;
+  padding: 1rem 1.5rem 1.25rem;
+  border-radius: 20px;
+  background-color: #fff;
+}

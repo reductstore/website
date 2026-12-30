@@ -63,9 +63,9 @@ const BACKENDS: { id: BackendId; label: string; name: string }[] = [
 ];
 
 const COMPETITORS: { id: CompetitorId; label: string }[] = [
-  { id: "foxglove", label: "Foxglove" },
-  { id: "influx", label: "InfluxDB" },
   { id: "timescale", label: "TimescaleDB" },
+  { id: "influx", label: "InfluxDB" },
+  { id: "foxglove", label: "Foxglove" },
 ];
 
 const ASSUMPTIONS: CompetitorAssumptions = {
@@ -604,7 +604,7 @@ export default function CostCalculator(): JSX.Element {
               <div className={styles.cta}>
                 <Link
                   className="button button--primary button--lg"
-                  to="/architecture-review"
+                  to="/contact"
                   onClick={() =>
                     track("calculator_cta_clicked", {
                       preset: presetId,
@@ -612,7 +612,7 @@ export default function CostCalculator(): JSX.Element {
                     })
                   }
                 >
-                  Book an architecture review
+                  Talk to us
                 </Link>
                 <Link to="/docs/how-does-it-work">
                   See how ReductStore stores data →
@@ -648,11 +648,12 @@ export default function CostCalculator(): JSX.Element {
 
           <h3>ReductStore</h3>
           <p>
-            ReductStore Pro costs{" "}
+            Reduct Pro costs{" "}
             {formatCurrency(REDUCTSTORE_PRICING[currency].perTbMonth, currency)}{" "}
-            per TB per month of stored data, hot and cold, with a{" "}
-            {REDUCTSTORE_MIN_TB} TB minimum. It is a fixed price in each
-            currency, never converted. Each instance runs on an{" "}
+            per TB per month for all stored data, hot and cold. The first
+            instance is free up to {REDUCTSTORE_MIN_TB} TB, and a paid
+            subscription has a {REDUCTSTORE_MIN_TB} TB minimum. It is a fixed
+            price in each currency, never converted. Each instance runs on an{" "}
             {pricingConfig.aws.server.instance} on AWS, a{" "}
             {pricingConfig.azure.server.instance} on Azure, or a server priced
             like the AWS one on-prem. Telemetry faster than 1 Hz is written as

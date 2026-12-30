@@ -1,0 +1,97 @@
+/* The table stands on the white panel of a purple header. */
+table.table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--reduct-primary-text);
+  line-height: 1.4;
+}
+
+table.table thead,
+table.table thead tr,
+table.table tbody tr,
+table.table tbody tr:nth-child(2n) {
+  border: 0;
+  background: none;
+}
+
+.table th,
+.table td {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-top: 1px solid var(--reduct-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th,
+.table thead td {
+  border-top: 0;
+  background: none;
+  color: inherit;
+}
+
+.table .own {
+  border-top-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.table thead .own {
+  border-radius: 12px 12px 0 0;
+  background-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+.table tbody tr:last-child .own {
+  border-radius: 0 0 12px 12px;
+}
+
+@media (max-width: 996px) {
+  table.table,
+  .table tbody,
+  .table tr {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr + tr {
+    margin-top: 1.5rem;
+  }
+
+  .table th[scope="row"] {
+    display: block;
+    padding: 0 0 0.5rem;
+    border: 0;
+    font-size: 1.1rem;
+  }
+
+  .table td {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .table td::before {
+    content: attr(data-name);
+  }
+
+  .table td.own,
+  .table tbody tr:last-child td.own {
+    border-top: 0;
+    border-radius: 8px;
+  }
+
+  .table td.own + td {
+    border-top: 0;
+  }
+}

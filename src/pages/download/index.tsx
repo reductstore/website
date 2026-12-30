@@ -1,41 +1,41 @@
-import React, { JSX, useState } from "react";
-import SimpleHeader from "@site/src/components/shared/SimpleHeader";
-import Layout from "@theme/Layout";
-import InstallReductStore from "@site/src/components/docs/InstallReductStore";
-import ClientSDKs from "@site/src/components/homepage/ClientSDKs";
+import React from "react";
+import type { JSX } from "react";
 import InstallClientCLI from "@site/src/components/docs/InstallClientCLI";
-import Link from "@docusaurus/Link";
-import styles from "./styles.module.css";
 import InstallReductBridge from "@site/src/components/docs/InstallReductBridge";
+import InstallReductStore from "@site/src/components/docs/InstallReductStore";
+import NewsForm from "@site/src/components/forms/NewsForm";
+import ClientSDKs from "@site/src/components/homepage/ClientSDKs";
+import ProductPage from "@site/src/components/shared/ProductPage";
+import styles from "./styles.module.css";
 
 export default function DownloadPage(): JSX.Element {
   return (
-    <Layout
-      title="Download for Linux, Windows, and macOS"
-      description="Get started with ReductStore by downloading our latest software and SDKs for Linux, Windows, and macOS.
-      This page provides direct download links and step-by-step instructions to ensure a smooth installation process."
+    <ProductPage
+      title="Download for Linux, Windows and macOS"
+      description="Download ReductStore, ReductCLI, ReductBridge and the client SDKs for Linux, Windows and macOS."
+      name="Download"
+      intro="For Linux, Windows, macOS and Docker. New here? The guide takes you to your first record."
+      primary={{ label: "Get started", to: "/docs/getting-started" }}
+      secondary={{
+        label: "Source code",
+        to: "https://github.com/reductstore/reductstore",
+      }}
     >
-      <main>
-        <SimpleHeader pageTitle="Download" />
-        <div className="container">
-          <p className={styles.introText}>
-            ReductStore is available for Linux, Windows, and macOS. You can
-            download the latest version of ReductStore, as well as our client
-            SDKs and CLI. Once you have downloaded the software, follow the{" "}
-            <Link to="/docs/getting-started">
-              <b>Getting Started</b>
-            </Link>{" "}
-            guide to set up your first ReductStore instance.
-          </p>
-          <InstallReductStore />
-          <hr />
-          <InstallClientCLI />
-          <hr />
-          <InstallReductBridge />
-          <ClientSDKs />
-          <hr />
-        </div>
-      </main>
-    </Layout>
+      <div className={styles.parts}>
+        <section>
+          <InstallReductStore as="h2" />
+        </section>
+        <section>
+          <InstallReductBridge as="h2" />
+        </section>
+        <section>
+          <InstallClientCLI as="h2" />
+        </section>
+        <section>
+          <ClientSDKs as="h2" />
+        </section>
+        <NewsForm about="release" />
+      </div>
+    </ProductPage>
   );
 }

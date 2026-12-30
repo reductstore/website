@@ -1,0 +1,1851 @@
+/* Colors. "ink" is the store and the blocks. "on" is what sits on ink.
+   Reduct itself (coral, visor, wheels) never changes with the theme. */
+:root {
+  --rk-ink: #2b0548;
+  --rk-on: #ffffff;
+  --rk-surface: #f1ecf7;
+  --rk-tag: #a48bc0;
+  --rk-beam: #edb9b4;
+  --rk-fresh: #ffffff;
+  --rk-fresh-line: #2b0548;
+}
+[data-theme="dark"],
+.rk-on-dark {
+  --rk-ink: #d9cce8;
+  --rk-on: #2b0548;
+  --rk-surface: #2b0548;
+  --rk-tag: #8a6ba8;
+  --rk-beam: #6b3150;
+  --rk-fresh: #ffffff;
+  --rk-fresh-line: #ffffff;
+}
+.rk-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The road goes on to the edge of the box around the scene. That box needs
+   overflow: hidden. */
+.rk-open {
+  overflow: visible;
+}
+
+/* Finished state first. This is what people see with reduced motion. */
+.rk-lift {
+  transform: translateY(var(--rk-lift, 0px));
+}
+.rk-mast {
+  transform: translateY(calc(var(--rk-lift, 0px) / 2));
+}
+.rk-landed {
+  opacity: 0;
+}
+
+.rk-seen {
+  opacity: 0;
+}
+.rk-view {
+  transform-origin: 80px 188px;
+}
+.rk-ask-1 {
+  opacity: 0;
+}
+.rk-ask {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* On the way from one rack to the other. */
+.rk-copy .rk-go {
+  transform: translateX(127px);
+}
+/* The oldest block is on the lid, on the way out. */
+.rk-keep .rk-go {
+  transform: translateX(-104px);
+}
+.rk-keep .rk-cargo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.rk-oldest,
+.rk-newest {
+  opacity: 0;
+}
+.rk-used {
+  transform: scaleX(0.8);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.rk-handover .rk-new,
+.rk-new-2 {
+  opacity: 0;
+}
+/* Reduct carries one block after the other. */
+/* Out of sight, or the reader pressed pause. */
+.rk-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rk-agent .rk-view {
+    animation: rk-view 9s ease-in-out infinite;
+  }
+  .rk-agent .rk-focus {
+    animation: rk-focus 9s ease-in-out infinite;
+  }
+  .rk-agent .rk-eye {
+    animation: rk-eye 9s ease-in-out infinite;
+  }
+  .rk-agent .rk-pupil {
+    animation: rk-pupil 9s ease-in-out infinite;
+  }
+  .rk-agent .rk-seen-0 {
+    animation: rk-seen-0 9s step-end infinite;
+  }
+  .rk-agent .rk-seen-1 {
+    animation: rk-seen-1 9s step-end infinite;
+  }
+  .rk-agent .rk-seen-2 {
+    animation: rk-seen-2 9s step-end infinite;
+  }
+  .rk-agent .rk-found {
+    animation: rk-found 9s step-end infinite;
+  }
+  .rk-pass {
+    animation: rk-pass 14s linear infinite;
+  }
+  .rk-hero .rk-drive {
+    animation: rk-drive 11s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+  }
+  .rk-hero .rk-lift {
+    animation: rk-lift 11s ease-in-out infinite;
+  }
+  .rk-hero .rk-mast {
+    animation: rk-mast 11s ease-in-out infinite;
+  }
+  .rk-hero .rk-cargo {
+    animation: rk-cargo 11s step-end infinite;
+  }
+  .rk-hero .rk-landed {
+    animation: rk-landed 11s step-end infinite;
+  }
+  .rk-hero .rk-eyes {
+    animation: rk-blink 11s infinite;
+    transform-origin: 80px -100px;
+  }
+  .rk-handover .rk-arm-1 {
+    animation: rk-arm-1 8.8s linear infinite;
+  }
+  .rk-handover .rk-arm-2 {
+    animation: rk-arm-2 8.8s linear infinite;
+  }
+  .rk-handover .rk-arm-3 {
+    animation: rk-arm-3 8.8s linear infinite;
+  }
+  .rk-handover .rk-drive {
+    animation: rk-l-drive 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-lift {
+    animation: rk-l-lift 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-mast {
+    animation: rk-l-mast 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-eyes {
+    animation: rk-l-eyes 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-landed {
+    animation: rk-l-landed 8.8s linear infinite;
+  }
+  .rk-handover .rk-finger-l {
+    animation: rk-l-finger-l 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-finger-r {
+    animation: rk-l-finger-r 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-cargo {
+    animation: rk-l-cargo 8.8s step-end infinite;
+  }
+  .rk-handover .rk-held {
+    animation: rk-l-held 8.8s step-end infinite;
+  }
+  .rk-decode .rk-beam {
+    animation: rk-d-beam 7s ease-in-out infinite;
+  }
+  .rk-decode .rk-shown {
+    animation: rk-d-shown 7s ease-in-out infinite;
+  }
+  .rk-decode .rk-go {
+    animation: rk-d-go 7s ease-in-out infinite;
+  }
+  .rk-decode .rk-cargo {
+    animation: rk-d-cargo 7s ease-in-out infinite;
+  }
+  .rk-digit-s {
+    animation: rk-digit 10s steps(10) infinite;
+  }
+  .rk-digit-d {
+    animation: rk-digit 1s steps(10) infinite;
+  }
+  .rk-digit-c {
+    animation: rk-digit 0.4s steps(10) infinite;
+  }
+  .rk-handover .rk-row {
+    animation: rk-l-row 8.8s ease-in-out infinite;
+  }
+  .rk-handover .rk-new {
+    animation: rk-l-new 8.8s step-end infinite;
+  }
+  .rk-handover .rk-old {
+    animation: rk-l-old 8.8s linear infinite;
+  }
+  .rk-hit-0 {
+    animation: rk-hit-0 7s step-end infinite;
+  }
+  .rk-hit-1 {
+    animation: rk-hit-1 7s step-end infinite;
+  }
+  .rk-hit-2 {
+    animation: rk-hit-2 7s step-end infinite;
+  }
+  .rk-hover {
+    animation: rk-hover 4.5s ease-in-out infinite;
+  }
+  .rk-put .rk-in {
+    animation: rk-in 8s ease-in-out infinite;
+  }
+  .rk-put .rk-lift {
+    animation: rk-raise 8s ease-in-out infinite;
+  }
+  .rk-put .rk-mast {
+    animation: rk-raise-mast 8s ease-in-out infinite;
+  }
+  .rk-put .rk-cargo {
+    animation: rk-cargo 8s step-end infinite;
+  }
+  .rk-put .rk-row {
+    animation: rk-p-row 8s ease-in-out infinite;
+  }
+  .rk-put .rk-old {
+    animation: rk-p-old 8s ease-in-out infinite;
+  }
+  .rk-put .rk-landed {
+    animation: rk-p-landed 8s step-end infinite;
+  }
+  .rk-keep .rk-go {
+    animation: rk-v-go 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-lift {
+    animation: rk-v-lift 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-mast {
+    animation: rk-v-mast 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-eyes {
+    animation: rk-v-eyes 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-used {
+    animation: rk-v-used 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-row {
+    animation: rk-v-row 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-newest {
+    animation: rk-v-newest 8s ease-in-out infinite;
+  }
+  .rk-keep .rk-oldest {
+    animation: rk-v-oldest 8s step-end infinite;
+  }
+  .rk-keep .rk-cargo {
+    animation: rk-v-cargo 8s step-end infinite;
+  }
+  .rk-process .rk-visit {
+    animation: rk-visit 9s ease-in-out infinite;
+  }
+  .rk-process .rk-done {
+    animation: rk-done-0 9s step-end infinite;
+  }
+  .rk-process .rk-done-1 {
+    animation-name: rk-done-1;
+  }
+  .rk-process .rk-done-2 {
+    animation-name: rk-done-2;
+  }
+  .rk-process .rk-done-3 {
+    animation-name: rk-done-3;
+  }
+  .rk-process .rk-done-4 {
+    animation-name: rk-done-4;
+  }
+  .rk-gate .rk-ask-0 {
+    animation: rk-ask-0 8s ease-in-out infinite;
+  }
+  .rk-gate .rk-ask-1 {
+    animation: rk-ask-1 8s ease-in-out infinite;
+  }
+  .rk-gate .rk-lit-0 {
+    animation: rk-lit-0 8s step-end infinite;
+  }
+  .rk-gate .rk-lit-1 {
+    animation: rk-lit-1 8s step-end infinite;
+  }
+  .rk-gate .rk-eyes {
+    animation: rk-glance 8s ease-in-out infinite;
+  }
+  .rk-copy .rk-go {
+    animation: rk-r-go 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-lift {
+    animation: rk-r-lift 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-mast {
+    animation: rk-r-mast 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-eyes {
+    animation: rk-r-eyes 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-row {
+    animation: rk-r-row 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-row-2 {
+    animation: rk-r-row-2 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-new {
+    animation: rk-r-new 10s step-end infinite;
+  }
+  .rk-copy .rk-new-2 {
+    animation: rk-r-new-2 10s step-end infinite;
+  }
+  .rk-copy .rk-cargo {
+    animation: rk-r-cargo 10s step-end infinite;
+  }
+  .rk-copy .rk-landed {
+    animation: rk-r-landed 10s step-end infinite;
+  }
+  .rk-copy .rk-old {
+    animation: rk-r-old 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-old-2 {
+    animation: rk-r-old-2 10s ease-in-out infinite;
+  }
+  .rk-copy .rk-old-3 {
+    animation: rk-r-old-3 10s ease-in-out infinite;
+  }
+  .rk-select .rk-file-0 {
+    animation: rk-hit-0 7s step-end infinite;
+  }
+  .rk-select .rk-row-0 {
+    animation: rk-row-0 7s step-end infinite;
+  }
+  .rk-select .rk-file-1 {
+    animation: rk-hit-1 7s step-end infinite;
+  }
+  .rk-select .rk-row-1 {
+    animation: rk-row-1 7s step-end infinite;
+  }
+  .rk-select .rk-file-2 {
+    animation: rk-hit-2 7s step-end infinite;
+  }
+  .rk-select .rk-row-2 {
+    animation: rk-row-2 7s step-end infinite;
+  }
+  .rk-select .rk-cargo {
+    animation: rk-answer 7s step-end infinite;
+  }
+  .rk-put .rk-eyes {
+    animation: rk-look-up 8s ease-in-out infinite;
+  }
+}
+.rk-still * {
+  animation: none !important;
+}
+@keyframes rk-pass {
+  0% {
+    transform: translateX(calc(var(--rk-width) * -0.62));
+  }
+  100% {
+    transform: translateX(calc(var(--rk-width) * 0.62));
+  }
+}
+@keyframes rk-drive {
+  0% {
+    transform: translateX(-1150px);
+  }
+  34%,
+  74% {
+    transform: none;
+  }
+  96%,
+  100% {
+    transform: translateX(560px);
+  }
+}
+@keyframes rk-lift {
+  0%,
+  37%,
+  70%,
+  100% {
+    transform: none;
+  }
+  50%,
+  58% {
+    transform: translateY(var(--rk-lift));
+  }
+}
+@keyframes rk-mast {
+  0%,
+  37%,
+  70%,
+  100% {
+    transform: none;
+  }
+  50%,
+  58% {
+    transform: translateY(calc(var(--rk-lift) / 2));
+  }
+}
+@keyframes rk-cargo {
+  0% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-landed {
+  0% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-blink {
+  0%,
+  30%,
+  33%,
+  64%,
+  67%,
+  100% {
+    transform: none;
+  }
+  31.5%,
+  65.5% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes rk-hit-0 {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-hit-1 {
+  0% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-hit-2 {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-hover {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes rk-view {
+  0%,
+  10%,
+  100% {
+    transform: scaleX(0.74);
+  }
+  18%,
+  26% {
+    transform: none;
+  }
+  35%,
+  43% {
+    transform: scaleX(1.26);
+  }
+  52%,
+  93% {
+    transform: none;
+  }
+}
+@keyframes rk-focus {
+  0%,
+  10%,
+  100% {
+    transform: translateX(-62.7px);
+  }
+  18%,
+  26% {
+    transform: none;
+  }
+  35%,
+  43% {
+    transform: translateX(62.4px);
+  }
+  52%,
+  93% {
+    transform: none;
+  }
+}
+@keyframes rk-eye {
+  0%,
+  10%,
+  100% {
+    transform: translate(-26px, 3px);
+  }
+  18%,
+  26% {
+    transform: none;
+  }
+  35%,
+  43% {
+    transform: translate(22px, -3px);
+  }
+  52%,
+  93% {
+    transform: none;
+  }
+}
+@keyframes rk-pupil {
+  0%,
+  10%,
+  100% {
+    transform: translate(-3px, 4px);
+  }
+  18%,
+  26% {
+    transform: none;
+  }
+  35%,
+  43% {
+    transform: translate(3px, -4px);
+  }
+  52%,
+  93% {
+    transform: none;
+  }
+}
+@keyframes rk-seen-0 {
+  0% {
+    opacity: 1;
+  }
+  14%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-seen-1 {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  31%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-seen-2 {
+  0% {
+    opacity: 0;
+  }
+  31% {
+    opacity: 1;
+  }
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-found {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-in {
+  0% {
+    transform: translateX(330px);
+  }
+  26%,
+  74% {
+    transform: none;
+  }
+  98%,
+  100% {
+    transform: translateX(330px);
+  }
+}
+@keyframes rk-raise {
+  0%,
+  27%,
+  73%,
+  100% {
+    transform: none;
+  }
+  46%,
+  60% {
+    transform: translateY(var(--rk-lift));
+  }
+}
+@keyframes rk-raise-mast {
+  0%,
+  27%,
+  73%,
+  100% {
+    transform: none;
+  }
+  46%,
+  60% {
+    transform: translateY(calc(var(--rk-lift) / 2));
+  }
+}
+@keyframes rk-v-go {
+  0%,
+  5% {
+    transform: translateX(-104px);
+  }
+  15%,
+  43% {
+    transform: none;
+  }
+  59%,
+  64% {
+    transform: translateX(-250px);
+  }
+  80%,
+  100% {
+    transform: translateX(-104px);
+  }
+}
+@keyframes rk-v-lift {
+  0%,
+  16% {
+    transform: none;
+  }
+  26%,
+  30% {
+    transform: translateY(-136px);
+  }
+  41%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-v-mast {
+  0%,
+  16% {
+    transform: none;
+  }
+  26%,
+  30% {
+    transform: translateY(-68px);
+  }
+  41%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-v-eyes {
+  0%,
+  12% {
+    transform: translate(16px, 0px);
+  }
+  17%,
+  28% {
+    transform: translate(0px, -8px);
+  }
+  38%,
+  42% {
+    transform: none;
+  }
+  47%,
+  60% {
+    transform: translate(-16px, 0px);
+  }
+  66%,
+  100% {
+    transform: translate(16px, 0px);
+  }
+}
+@keyframes rk-v-cargo {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-v-oldest {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-v-used {
+  0%,
+  28% {
+    transform: none;
+  }
+  34%,
+  62% {
+    transform: scaleX(0.8);
+  }
+  72%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-v-row {
+  0%,
+  60% {
+    transform: none;
+  }
+  72%,
+  100% {
+    transform: translateX(-54px);
+  }
+}
+@keyframes rk-v-newest {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-arm-1 {
+  0%,
+  19.32% {
+    transform: rotate(0deg);
+  }
+  20.74% {
+    transform: rotate(0.02deg);
+  }
+  22.16% {
+    transform: rotate(0.12deg);
+  }
+  23.58% {
+    transform: rotate(0.43deg);
+  }
+  25% {
+    transform: rotate(1.02deg);
+  }
+  26.42% {
+    transform: rotate(1.89deg);
+  }
+  27.84% {
+    transform: rotate(2.88deg);
+  }
+  29.26% {
+    transform: rotate(3.72deg);
+  }
+  30.68%,
+  34.09% {
+    transform: rotate(4.07deg);
+  }
+  35.42% {
+    transform: rotate(3.48deg);
+  }
+  36.74% {
+    transform: rotate(2.21deg);
+  }
+  38.07% {
+    transform: rotate(1.02deg);
+  }
+  39.39% {
+    transform: rotate(0.3deg);
+  }
+  40.72% {
+    transform: rotate(0.03deg);
+  }
+  42.05%,
+  48.86% {
+    transform: rotate(0deg);
+  }
+  50.17% {
+    transform: rotate(-1.59deg);
+  }
+  51.49% {
+    transform: rotate(-6.03deg);
+  }
+  52.8% {
+    transform: rotate(-12.85deg);
+  }
+  54.11% {
+    transform: rotate(-21.58deg);
+  }
+  55.42% {
+    transform: rotate(-31.58deg);
+  }
+  56.73% {
+    transform: rotate(-41.99deg);
+  }
+  58.04% {
+    transform: rotate(-51.79deg);
+  }
+  59.35% {
+    transform: rotate(-60.05deg);
+  }
+  60.66% {
+    transform: rotate(-66.16deg);
+  }
+  61.98% {
+    transform: rotate(-69.97deg);
+  }
+  63.29% {
+    transform: rotate(-71.79deg);
+  }
+  64.6% {
+    transform: rotate(-72.29deg);
+  }
+  65.91%,
+  69.32% {
+    transform: rotate(-72.32deg);
+  }
+  70.63% {
+    transform: rotate(-72.29deg);
+  }
+  71.94% {
+    transform: rotate(-71.79deg);
+  }
+  73.25% {
+    transform: rotate(-69.97deg);
+  }
+  74.56% {
+    transform: rotate(-66.16deg);
+  }
+  75.87% {
+    transform: rotate(-60.05deg);
+  }
+  77.19% {
+    transform: rotate(-51.79deg);
+  }
+  78.5% {
+    transform: rotate(-41.99deg);
+  }
+  79.81% {
+    transform: rotate(-31.58deg);
+  }
+  81.12% {
+    transform: rotate(-21.58deg);
+  }
+  82.43% {
+    transform: rotate(-12.85deg);
+  }
+  83.74% {
+    transform: rotate(-6.03deg);
+  }
+  85.05% {
+    transform: rotate(-1.59deg);
+  }
+  86.36%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes rk-arm-2 {
+  0%,
+  19.32% {
+    transform: rotate(0deg);
+  }
+  20.74% {
+    transform: rotate(1.12deg);
+  }
+  22.16% {
+    transform: rotate(4.04deg);
+  }
+  23.58% {
+    transform: rotate(8.04deg);
+  }
+  25% {
+    transform: rotate(12.47deg);
+  }
+  26.42% {
+    transform: rotate(16.76deg);
+  }
+  27.84% {
+    transform: rotate(20.39deg);
+  }
+  29.26% {
+    transform: rotate(22.9deg);
+  }
+  30.68%,
+  34.09% {
+    transform: rotate(23.84deg);
+  }
+  35.42% {
+    transform: rotate(22.21deg);
+  }
+  36.74% {
+    transform: rotate(18.06deg);
+  }
+  38.07% {
+    transform: rotate(12.47deg);
+  }
+  39.39% {
+    transform: rotate(6.62deg);
+  }
+  40.72% {
+    transform: rotate(1.93deg);
+  }
+  42.05%,
+  48.86% {
+    transform: rotate(0deg);
+  }
+  50.17% {
+    transform: rotate(1.27deg);
+  }
+  51.49% {
+    transform: rotate(4.42deg);
+  }
+  52.8% {
+    transform: rotate(8.21deg);
+  }
+  54.11% {
+    transform: rotate(11.32deg);
+  }
+  55.42% {
+    transform: rotate(12.65deg);
+  }
+  56.73% {
+    transform: rotate(11.54deg);
+  }
+  58.04% {
+    transform: rotate(7.78deg);
+  }
+  59.35% {
+    transform: rotate(1.58deg);
+  }
+  60.66% {
+    transform: rotate(-6.51deg);
+  }
+  61.98% {
+    transform: rotate(-15.66deg);
+  }
+  63.29% {
+    transform: rotate(-24.63deg);
+  }
+  64.6% {
+    transform: rotate(-31.62deg);
+  }
+  65.91%,
+  69.32% {
+    transform: rotate(-34.4deg);
+  }
+  70.63% {
+    transform: rotate(-31.62deg);
+  }
+  71.94% {
+    transform: rotate(-24.63deg);
+  }
+  73.25% {
+    transform: rotate(-15.66deg);
+  }
+  74.56% {
+    transform: rotate(-6.51deg);
+  }
+  75.87% {
+    transform: rotate(1.58deg);
+  }
+  77.19% {
+    transform: rotate(7.78deg);
+  }
+  78.5% {
+    transform: rotate(11.54deg);
+  }
+  79.81% {
+    transform: rotate(12.65deg);
+  }
+  81.12% {
+    transform: rotate(11.32deg);
+  }
+  82.43% {
+    transform: rotate(8.21deg);
+  }
+  83.74% {
+    transform: rotate(4.42deg);
+  }
+  85.05% {
+    transform: rotate(1.27deg);
+  }
+  86.36%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes rk-arm-3 {
+  0%,
+  19.32% {
+    transform: rotate(0deg);
+  }
+  20.74% {
+    transform: rotate(-1.14deg);
+  }
+  22.16% {
+    transform: rotate(-4.16deg);
+  }
+  23.58% {
+    transform: rotate(-8.46deg);
+  }
+  25% {
+    transform: rotate(-13.49deg);
+  }
+  26.42% {
+    transform: rotate(-18.64deg);
+  }
+  27.84% {
+    transform: rotate(-23.27deg);
+  }
+  29.26% {
+    transform: rotate(-26.62deg);
+  }
+  30.68%,
+  34.09% {
+    transform: rotate(-27.91deg);
+  }
+  35.42% {
+    transform: rotate(-25.69deg);
+  }
+  36.74% {
+    transform: rotate(-20.28deg);
+  }
+  38.07% {
+    transform: rotate(-13.49deg);
+  }
+  39.39% {
+    transform: rotate(-6.92deg);
+  }
+  40.72% {
+    transform: rotate(-1.97deg);
+  }
+  42.05%,
+  48.86% {
+    transform: rotate(0deg);
+  }
+  50.17% {
+    transform: rotate(0.32deg);
+  }
+  51.49% {
+    transform: rotate(1.6deg);
+  }
+  52.8% {
+    transform: rotate(4.64deg);
+  }
+  54.11% {
+    transform: rotate(10.26deg);
+  }
+  55.42% {
+    transform: rotate(18.93deg);
+  }
+  56.73% {
+    transform: rotate(30.45deg);
+  }
+  58.04% {
+    transform: rotate(44.01deg);
+  }
+  59.35% {
+    transform: rotate(58.46deg);
+  }
+  60.66% {
+    transform: rotate(72.67deg);
+  }
+  61.98% {
+    transform: rotate(85.63deg);
+  }
+  63.29% {
+    transform: rotate(96.42deg);
+  }
+  64.6% {
+    transform: rotate(103.91deg);
+  }
+  65.91%,
+  69.32% {
+    transform: rotate(106.72deg);
+  }
+  70.63% {
+    transform: rotate(103.91deg);
+  }
+  71.94% {
+    transform: rotate(96.42deg);
+  }
+  73.25% {
+    transform: rotate(85.63deg);
+  }
+  74.56% {
+    transform: rotate(72.67deg);
+  }
+  75.87% {
+    transform: rotate(58.46deg);
+  }
+  77.19% {
+    transform: rotate(44.01deg);
+  }
+  78.5% {
+    transform: rotate(30.45deg);
+  }
+  79.81% {
+    transform: rotate(18.93deg);
+  }
+  81.12% {
+    transform: rotate(10.26deg);
+  }
+  82.43% {
+    transform: rotate(4.64deg);
+  }
+  83.74% {
+    transform: rotate(1.6deg);
+  }
+  85.05% {
+    transform: rotate(0.32deg);
+  }
+  86.36%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes rk-l-drive {
+  0%,
+  1.14% {
+    transform: none;
+  }
+  22.73%,
+  39.77% {
+    transform: translateX(-814.7px);
+  }
+  63.64%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-l-lift {
+  0%,
+  65.91% {
+    transform: none;
+  }
+  76.14%,
+  78.98% {
+    transform: translateY(var(--rk-lift));
+  }
+  92.05%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-l-mast {
+  0%,
+  65.91% {
+    transform: none;
+  }
+  76.14%,
+  78.98% {
+    transform: translateY(calc(var(--rk-lift) / 2));
+  }
+  92.05%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-l-cargo {
+  0% {
+    opacity: 0;
+  }
+  31.82% {
+    opacity: 1;
+  }
+  78.41%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-l-row {
+  0%,
+  84.66% {
+    transform: none;
+  }
+  88.64%,
+  100% {
+    transform: translateX(-91.96px);
+  }
+}
+@keyframes rk-l-new {
+  0%,
+  78.18% {
+    opacity: 0;
+  }
+  78.41%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-l-old {
+  0%,
+  81% {
+    opacity: 1;
+  }
+  84.66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-l-landed {
+  0%,
+  78.18% {
+    opacity: 0;
+  }
+  78.41%,
+  84.66% {
+    opacity: 1;
+  }
+  90.34%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-l-held {
+  0% {
+    opacity: 1;
+  }
+  31.82% {
+    opacity: 0;
+  }
+  68.18%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-l-finger-l {
+  0%,
+  31.25% {
+    transform: none;
+  }
+  34.09%,
+  65.91% {
+    transform: translateX(-8px);
+  }
+  69.32%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-l-finger-r {
+  0%,
+  31.25% {
+    transform: none;
+  }
+  34.09%,
+  65.91% {
+    transform: translateX(8px);
+  }
+  69.32%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-l-eyes {
+  0%,
+  18.18% {
+    transform: translate(-16px, 0px);
+  }
+  22.73%,
+  37.5% {
+    transform: translate(-8px, -8px);
+  }
+  43.18%,
+  61.36% {
+    transform: none;
+  }
+  65.91%,
+  80.68% {
+    transform: translate(-8px, -8px);
+  }
+  90.91%,
+  95.45% {
+    transform: none;
+  }
+  100% {
+    transform: translate(-16px, 0px);
+  }
+}
+@keyframes rk-d-beam {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  80% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-d-shown {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  16%,
+  86% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-d-go {
+  0%,
+  16% {
+    transform: translateX(110px);
+  }
+  32%,
+  58% {
+    transform: none;
+  }
+  76%,
+  100% {
+    transform: translateX(110px);
+  }
+}
+@keyframes rk-d-cargo {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateX(-130px);
+  }
+  36% {
+    opacity: 1;
+    transform: translateX(-130px);
+  }
+  48%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  79%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes rk-fast {
+  100% {
+    transform: translateX(-240px);
+  }
+}
+@keyframes rk-hop {
+  100% {
+    transform: translateY(-2.5px);
+  }
+}
+@keyframes rk-digit {
+  100% {
+    transform: translateY(-160px);
+  }
+}
+/* The life of a block, nine trips long, in the same rhythm as rk-haul. Every
+   third trip a new block comes into its row and the row moves on. */
+@keyframes rk-visit {
+  0%,
+  12% {
+    transform: translateX(-292px);
+  }
+  19%,
+  31% {
+    transform: translateX(-219px);
+  }
+  38%,
+  50% {
+    transform: translateX(-146px);
+  }
+  57%,
+  69% {
+    transform: translateX(-73px);
+  }
+  76%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: translateX(-292px);
+  }
+}
+@keyframes rk-done-0 {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-done-1 {
+  0% {
+    opacity: 0;
+  }
+  27% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-done-2 {
+  0% {
+    opacity: 0;
+  }
+  46% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-done-3 {
+  0% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-done-4 {
+  0% {
+    opacity: 0;
+  }
+  84% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-ask-0 {
+  0% {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+  5% {
+    opacity: 1;
+  }
+  14%,
+  20% {
+    transform: none;
+  }
+  27% {
+    transform: translate(-68px, -40px) scale(0.85);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-137px, 32px) scale(0.6);
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: translate(-137px, 32px) scale(0.6);
+  }
+}
+@keyframes rk-ask-1 {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+  55% {
+    opacity: 1;
+  }
+  64%,
+  70% {
+    transform: none;
+  }
+  77% {
+    transform: translate(68px, -40px) scale(0.85);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(137px, 32px) scale(0.6);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(137px, 32px) scale(0.6);
+  }
+}
+@keyframes rk-lit-0 {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-lit-1 {
+  0% {
+    opacity: 0;
+  }
+  84% {
+    opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-glance {
+  0%,
+  14%,
+  42%,
+  64%,
+  92%,
+  100% {
+    transform: none;
+  }
+  20%,
+  36% {
+    transform: translateX(-15px);
+  }
+  70%,
+  86% {
+    transform: translateX(15px);
+  }
+}
+@keyframes rk-r-row {
+  0%,
+  35% {
+    transform: none;
+  }
+  38.5%,
+  86% {
+    transform: translateX(-41.7px);
+  }
+  89.5%,
+  100% {
+    transform: translateX(-83.4px);
+  }
+}
+@keyframes rk-r-row-2 {
+  0%,
+  69% {
+    transform: none;
+  }
+  72.5%,
+  100% {
+    transform: translateX(-41.7px);
+  }
+}
+@keyframes rk-r-new-2 {
+  0% {
+    opacity: 0;
+  }
+  79%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-r-old {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-r-old-2 {
+  0%,
+  83% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-r-old-3 {
+  0%,
+  66% {
+    opacity: 1;
+  }
+  69%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-p-landed {
+  0% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-p-row {
+  0%,
+  82% {
+    transform: none;
+  }
+  87%,
+  100% {
+    transform: translateX(-64.6px);
+  }
+}
+@keyframes rk-p-old {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-r-go {
+  0%,
+  7% {
+    transform: translateX(127px);
+  }
+  17%,
+  33% {
+    transform: none;
+  }
+  51%,
+  68% {
+    transform: translateX(255px);
+  }
+  80%,
+  100% {
+    transform: translateX(127px);
+  }
+}
+@keyframes rk-r-lift {
+  0%,
+  18% {
+    transform: none;
+  }
+  24%,
+  26% {
+    transform: translateY(-132px);
+  }
+  32%,
+  52% {
+    transform: none;
+  }
+  58.5%,
+  60.5% {
+    transform: translateY(-132px);
+  }
+  67%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-r-mast {
+  0%,
+  18% {
+    transform: none;
+  }
+  24%,
+  26% {
+    transform: translateY(-66px);
+  }
+  32%,
+  52% {
+    transform: none;
+  }
+  58.5%,
+  60.5% {
+    transform: translateY(-66px);
+  }
+  67%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-r-eyes {
+  0%,
+  3% {
+    transform: none;
+  }
+  5.5%,
+  16% {
+    transform: translate(-16px, -4px);
+  }
+  20%,
+  26% {
+    transform: translate(0px, -8px);
+  }
+  33%,
+  50% {
+    transform: translate(16px, 0px);
+  }
+  54%,
+  60% {
+    transform: translate(0px, -8px);
+  }
+  68%,
+  88% {
+    transform: translate(-16px, 0px);
+  }
+  93%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes rk-r-new {
+  0% {
+    opacity: 0;
+  }
+  3.5%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-r-cargo {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  59.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-r-landed {
+  0% {
+    opacity: 0;
+  }
+  59.5%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rk-row-0 {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-row-1 {
+  0% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-row-2 {
+  0% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-answer {
+  0% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rk-look-up {
+  0%,
+  24% {
+    transform: translate(-14px, 0px);
+  }
+  32%,
+  58% {
+    transform: translate(0px, -8px);
+  }
+  72%,
+  100% {
+    transform: translate(14px, 0px);
+  }
+}

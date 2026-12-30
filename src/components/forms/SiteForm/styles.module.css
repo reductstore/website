@@ -1,0 +1,61 @@
+.form {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem;
+  border-radius: 16px;
+  background-color: var(--reduct-surface-0);
+  border: 1px solid var(--reduct-line);
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field label span {
+  font-weight: 400;
+  color: var(--reduct-dimmed);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(127, 127, 127, 0.5);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--reduct-primary-text);
+  background-color: var(--ifm-background-color);
+}
+
+.field :is(input, textarea):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+}
+
+.form button {
+  font-family: inherit;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--reduct-dimmed);
+}
+
+.error {
+  margin: 0;
+  color: var(--ifm-color-danger-darkest);
+}
+
+.sent {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+}

@@ -1,0 +1,117 @@
+.flow {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 28px minmax(0, 1fr)
+    28px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 3.5rem;
+}
+
+.arrow {
+  width: 24px;
+  height: 24px;
+  color: var(--ifm-color-primary);
+}
+
+/* The same cards and rows as in the diagrams. */
+.column {
+  align-self: stretch;
+  padding: 1.25rem 0.75rem 0.75rem;
+  border-radius: 16px;
+  background-color: var(--reduct-surface-0);
+  border: 1px solid var(--reduct-line);
+}
+
+.column h2,
+.column p {
+  margin: 0;
+  text-align: center;
+}
+
+.column h2 {
+  font-size: 1.05rem;
+}
+
+.column p {
+  margin-bottom: 1rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--reduct-dimmed);
+}
+
+.column ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column li {
+  margin: 0;
+}
+
+.column a {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--reduct-line);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--ifm-heading-color);
+  background-color: var(--reduct-surface-0);
+}
+
+.column a:hover {
+  text-decoration: none;
+  border-color: var(--ifm-color-primary);
+}
+
+.column svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--ifm-color-primary);
+}
+
+.column svg.tip {
+  width: 16px;
+  height: 16px;
+}
+
+.column span {
+  margin-left: auto;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--reduct-dimmed);
+}
+
+.main {
+  border-color: #2b0548;
+  background-color: #2b0548;
+}
+
+.main h2,
+.main p {
+  color: #fff;
+}
+
+@media (max-width: 996px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin-top: 2.5rem;
+  }
+
+  .column {
+    width: 100%;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+  }
+}

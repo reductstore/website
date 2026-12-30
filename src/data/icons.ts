@@ -19,6 +19,7 @@ import {
   LuRoute,
   LuScale,
   LuScanSearch,
+  LuServer,
   LuUsers,
   LuVideo,
 } from "react-icons/lu";
@@ -43,6 +44,7 @@ export const ICONS: Record<string, IconType> = {
   LuRoute,
   LuScale,
   LuScanSearch,
+  LuServer,
   LuUsers,
   LuVideo,
 };

@@ -15,7 +15,7 @@
 .compactTable th,
 .compactTable td {
   padding: 6px 8px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--reduct-line);
   text-align: left;
 }
 

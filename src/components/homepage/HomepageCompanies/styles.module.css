@@ -1,43 +1,24 @@
-.companiesSection {
-  margin-bottom: 5rem;
-  overflow: hidden;
+.companies {
+  margin: 2.5rem 0 2rem;
 }
 
-.companiesWrapper {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.companiesTrack {
-  display: flex;
-  width: max-content;
-  animation: scroll 120s linear infinite;
-}
-
-.companyBox {
-  flex: 0 0 auto;
-  width: 200px;
-  height: 100px;
-  background: white;
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
+.logos {
   align-items: center;
-  margin: 0 1rem;
 }
 
-.companyImage {
-  max-width: 140px;
-  max-height: 100px;
+/* All logos together are wider than the window, so nobody sees one twice in the
+ * middle. */
+.logos img {
+  width: 130px;
+  height: 50px;
+  margin: 0 28px;
   object-fit: contain;
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
+@media (max-width: 996px) {
+  .logos img {
+    width: 110px;
+    height: 48px;
+    margin: 0 14px;
   }
 }

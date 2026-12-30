@@ -1,35 +1,9 @@
-.introSection {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-  justify-content: space-between;
+.plans {
+  margin-top: 2.5rem;
 }
 
-.introText {
-  max-width: 500px;
-  flex: 1 1 20rem;
-  margin: 0;
-  font-size: var(--reduct-font-size-subtitle);
-}
-
-.detailsIntro {
-  margin-bottom: 1rem;
-}
-
-.detailsCurrency {
+.currency {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: 1rem;
-}
-
-.offer {
-  flex: 0 0 auto;
-}
-
-@media (max-width: 760px) {
-  .offer {
-    display: none;
-  }
+  margin: 2.5rem 0 1rem;
 }

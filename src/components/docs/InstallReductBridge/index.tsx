@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { JSX } from "react";
-import clsx from "clsx";
+import TabRow from "@site/src/components/shared/TabRow";
 import styles from "./styles.module.css";
 
 import Link from "@docusaurus/Link";
@@ -8,29 +8,20 @@ import Ros2Install from "./Ros2Install";
 import Ros1Install from "./Ros1Install";
 
 export default function InstallReductBridge(props): JSX.Element {
+  const Title = props.as ?? "h3";
   const [activeTab, setActiveTab] = useState("ROS2");
 
   return (
     <>
-      <h3>ReductBridge</h3>
-      <p>
-        ReductBridge binaries are provided as prebuilt packages for various use
-        cases, including ROS2 and ROS1.
-      </p>
-      <ul className={clsx("tabs", styles.tabs)}>
-        {["ROS2", "ROS1"].map((tab) => (
-          <li
-            key={tab}
-            className={clsx(
-              "tabs__item",
-              activeTab === tab && "tabs__item--active",
-            )}
-            onClick={() => setActiveTab(tab)}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </li>
-        ))}
-      </ul>
+      <Title>ReductBridge</Title>
+      <p>Prebuilt packages for ROS 2 and ROS 1.</p>
+      <TabRow
+        label="ReductBridge"
+        className={styles.tabs}
+        tabs={["ROS2", "ROS1"]}
+        active={activeTab}
+        onChange={setActiveTab}
+      />
       <div className={styles.tabContent}>
         {activeTab === "ROS2" && <Ros2Install {...props} />}
         {activeTab === "ROS1" && <Ros1Install {...props} />}

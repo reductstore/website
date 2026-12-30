@@ -1,29 +1,23 @@
 import React, { useState } from "react";
 import type { JSX } from "react";
-import clsx from "clsx";
+import TabRow from "@site/src/components/shared/TabRow";
 import styles from "./styles.module.css";
 import CodeBlock from "@theme/CodeBlock";
 
-export default function ClientSDKs(): JSX.Element {
+export default function ClientSDKs(props): JSX.Element {
+  const Title = props.as ?? "h3";
   const [activeTab, setActiveTab] = useState("Python");
 
   return (
     <>
-      <h3>Client SDKs</h3>
-      <ul className={clsx("tabs", styles.tabs)}>
-        {["Python", "Node.js", "C++ (cmake)", "Rust", "Go"].map((tab) => (
-          <li
-            key={tab}
-            className={clsx(
-              "tabs__item",
-              activeTab === tab && "tabs__item--active",
-            )}
-            onClick={() => setActiveTab(tab)}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </li>
-        ))}
-      </ul>
+      <Title>Client SDKs</Title>
+      <TabRow
+        label="SDKs"
+        className={styles.tabs}
+        tabs={["Python", "Node.js", "C++ (cmake)", "Rust", "Go"]}
+        active={activeTab}
+        onChange={setActiveTab}
+      />
       <div className={styles.tabContent}>
         {activeTab === "Python" && (
           <CodeBlock className="language-bash">{pythonSDK}</CodeBlock>

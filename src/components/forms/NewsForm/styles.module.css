@@ -1,0 +1,96 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: center;
+  margin: 4rem 0 2rem;
+  padding: 1.75rem 2rem;
+  border-radius: 16px;
+  background-color: var(--reduct-surface-0);
+  border: 1px solid var(--reduct-line);
+}
+
+.plain {
+  margin-top: 1.5rem;
+}
+
+.plain .fields {
+  margin-top: 0.6rem;
+}
+
+.fields button {
+  font-family: inherit;
+}
+
+.title {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+}
+
+.fields {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--reduct-primary-text);
+  background-color: var(--reduct-surface-0);
+}
+
+.error {
+  margin: 0.6rem 0 0;
+  color: var(--ifm-color-danger-darkest);
+}
+
+.sent {
+  margin: 0;
+  font-weight: 600;
+}
+
+.plain form,
+.form form {
+  position: relative;
+}
+
+.note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: var(--reduct-dimmed);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 768px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .fields {
+    flex-direction: column;
+  }
+
+  .input {
+    flex: none;
+  }
+}

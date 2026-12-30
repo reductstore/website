@@ -23,7 +23,7 @@
   padding: 1.5rem;
   border-radius: 12px;
   background-color: var(--reduct-surface-0);
-  border: 1px solid rgba(43, 5, 72, 0.1);
+  border: 1px solid var(--reduct-line);
 }
 
 .stepTitle {
@@ -71,7 +71,6 @@
 .presetActive,
 .presetActive:hover {
   border-color: var(--ifm-color-primary);
-  background-color: #f7f4fa;
   box-shadow: inset 0 0 0 1px var(--ifm-color-primary);
 }
 
@@ -239,7 +238,7 @@
   margin-bottom: 1.5rem;
   padding: 0.25rem;
   border-radius: 10px;
-  background-color: #f7f4fa;
+  border: 1px solid var(--reduct-line);
 }
 
 .segmented button {
@@ -267,8 +266,8 @@
   top: calc(var(--ifm-navbar-height) + 1rem);
   padding: 1.75rem;
   border-radius: 12px;
-  background-color: #f7f4fa;
-  border: 1px solid rgba(43, 5, 72, 0.08);
+  background-color: var(--reduct-surface-0);
+  border: 1px solid var(--reduct-line);
 }
 
 .empty {
@@ -411,7 +410,7 @@
   gap: 0.75rem 1rem;
   margin: 0 0 1.5rem;
   padding: 1rem 0.25rem 0;
-  border-top: 1px solid rgba(43, 5, 72, 0.1);
+  border-top: 1px solid var(--reduct-line);
 }
 
 .summary > :last-child {
@@ -442,7 +441,7 @@
 .assumptions {
   padding: 1.25rem 1.5rem;
   border-radius: 12px;
-  border: 1px solid rgba(43, 5, 72, 0.1);
+  border: 1px solid var(--reduct-line);
 }
 
 .assumptionsBody {
@@ -642,7 +641,7 @@ html[data-theme="dark"] .generated {
 .legend .totalRow th,
 .legend .totalRow td {
   padding-top: 0.35rem;
-  border-top: 1px solid rgba(43, 5, 72, 0.12);
+  border-top: 1px solid var(--reduct-line);
   font-weight: 700;
 }
 

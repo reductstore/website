@@ -8,8 +8,11 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkSVGBob from "remark-svgbob";
 import remarkResponsiveSVGBob from "./src/plugins/remark-responsive-svgbob/index.js";
+import remarkSiteUrl from "./src/plugins/remark-site-url/index.js";
+import { siteUrl } from "./src/plugins/site-url.js";
 import { svgoConfig } from "./src/plugins/svgo-config.js";
 import rehypeLlmsTxtCleanup from "./src/plugins/rehype-llms-txt-cleanup/index.js";
+import products from "./src/data/products.js";
 import useCases from "./src/data/useCases.js";
 import docsVersions from "./versions.json";
 
@@ -22,12 +25,12 @@ const noIndexDocVersions = Object.fromEntries(
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: "ReductStore",
+  title: "Reduct",
   tagline: "The Data Backbone for Robots and Machines",
   favicon: "img/favicon.ico",
 
-  // Set the production url of your site here
-  url: "https://www.reduct.store",
+  // The domain comes from SITE_URL, see DEPLOYMENT.md
+  url: siteUrl,
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: "/",
@@ -67,6 +70,8 @@ const config = {
   plugins: [
     require.resolve("./src/plugins/docusaurus-plugin-consent-manager"),
     require.resolve("./src/plugins/docusaurus-plugin-stream"),
+    require.resolve("./src/plugins/docusaurus-plugin-light-svg"),
+    require.resolve("./src/plugins/docusaurus-plugin-site-url"),
     [
       require.resolve("./src/plugins/docusaurus-plugin-py-sdk-gen"),
       {
@@ -114,9 +119,9 @@ const config = {
     [
       require.resolve("@signalwire/docusaurus-plugin-llms-txt"),
       {
-        siteTitle: "ReductStore",
+        siteTitle: "Reduct",
         siteDescription:
-          "ReductStore is a time series object store for robotics and industrial IoT. It stores time series data as objects: each record is a blob of any type and size with a timestamp and labels, so camera frames, LiDAR scans, logs, vibration data and telemetry live in one place and are queried by time range and labels. For industrial IoT it is an alternative to a time series database like InfluxDB paired with a separate object store. For robotics it is an alternative to recording rosbag files (db3 or mcap): each topic goes into its own entry, each message becomes a timestamped record, and any time range can be exported again. It runs at the edge on the robot or machine, keeps disk usage in check with retention quotas, and replicates selected data to the cloud. ReductBridge ingests ROS 1, ROS 2, MQTT, HTTP endpoints, shell command output and host metrics. Core is open source under Apache 2.0, with SDKs for Python, JavaScript, Go, Rust and C++. ReductStore Pro adds ReductROS, which decodes ROS messages and exports time ranges as mcap for Foxglove, ReductSelect for SQL over CSV, JSON and Parquet, and S3 as an optional storage backend.",
+          "ReductStore is a time indexed object store for robotics and industrial IoT, made for terabytes of time series data. It stores the data as objects: each record is a blob of any type and size with a timestamp and labels, so camera frames, lidar scans, logs, vibration data and telemetry live in one place and are queried by time range and labels. For industrial IoT it is an alternative to a time series database like InfluxDB paired with a separate object store. For robotics it is an alternative to recording rosbag files (db3 or mcap): each topic goes into its own entry, each message becomes a timestamped record, and any time range can be exported again. It runs at the edge on the robot or machine, keeps disk usage in check with retention quotas, and replicates selected data to central storage or the cloud. ReductBridge ingests ROS 1, ROS 2, MQTT, HTTP endpoints, shell command output and host metrics. Core is open source under Apache 2.0, with SDKs for Python, JavaScript, Go, Rust and C++. Reduct Pro adds ReductROS, which decodes ROS messages and exports time ranges as mcap for Foxglove, ReductSelect for SQL over CSV, JSON and Parquet, ReductVideo for H.264 to MP4, and storage on S3, S3 compatible services or Azure Blob.",
         depth: 2,
         content: {
           includeDocs: true,
@@ -133,9 +138,7 @@ const config = {
             "html.plugin-pages .main-wrapper",
             "main",
           ],
-          beforeDefaultRehypePlugins: [
-            [rehypeLlmsTxtCleanup, { siteUrl: "https://www.reduct.store" }],
-          ],
+          beforeDefaultRehypePlugins: [[rehypeLlmsTxtCleanup, { siteUrl }]],
           excludeRoutes: [
             "/docs/next/**",
             "/docs/getting-started/common/**",
@@ -149,7 +152,6 @@ const config = {
             "/privacy",
             "/terms",
             "/cookies",
-            "/pro/success",
           ],
         },
       },
@@ -187,12 +189,13 @@ const config = {
             codeImport,
             [remarkSVGBob, { useMdx: true }],
             remarkResponsiveSVGBob,
+            remarkSiteUrl,
           ],
         },
         blog: {
-          blogTitle: "Blog | Time-Indexed Object Storage for AI Infrastructure",
+          blogTitle: "Blog",
           blogDescription:
-            "ReductStore's Blog - Expert articles, updates, and discussions on managing and leveraging time series data in edge and cloud computing, robotics, computer vision, and IoT.",
+            "Guides, benchmarks and releases about storing the data of robots and machines, from the device to the cloud.",
           blogSidebarTitle: "Recent posts",
           blogSidebarCount: 5,
           postsPerPage: 3,
@@ -202,8 +205,12 @@ const config = {
             remarkMath,
             [remarkSVGBob, { useMdx: true }],
             remarkResponsiveSVGBob,
+            remarkSiteUrl,
           ],
           rehypePlugins: [rehypeKatex],
+        },
+        pages: {
+          remarkPlugins: [remarkSiteUrl],
         },
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
@@ -254,16 +261,6 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // News banner at the top of every page
-      announcementBar: {
-        id: "insaion_partnership_2026_08",
-        content:
-          'News: ReductStore and INSAION partner on edge recording. <a href="/blog/news/reductstore-insaion-partnership">Read the announcement</a>.',
-        backgroundColor: "#0d1117",
-        textColor: "#ffffff",
-        isCloseable: true,
-      },
-
       // Algolia search integration
       algolia: {
         appId: "PRYY64U3U1",
@@ -292,7 +289,7 @@ const config = {
         {
           name: "keywords",
           content:
-            "ReductStore, Time Series Database, Blob Data Management, Robotics, Computer Vision, Predictive Maintenance",
+            "Reduct, ReductStore, time indexed object store, robotics, ROS, industrial IoT, computer vision",
         },
       ],
 
@@ -304,49 +301,25 @@ const config = {
       },
 
       // Replace with your project's social card
-      image: "img/reductstore-social-card.jpg",
+      image: "img/reduct-social-card.png",
       navbar: {
-        title: "ReductStore",
+        title: "Reduct",
         logo: {
-          alt: "ReductStore Logo",
-          src: "img/logo.svg",
+          alt: "Reduct",
+          src: "img/reduct-mark.svg",
           className: "navbar-logo",
         },
         hideOnScroll: false,
         items: [
           {
             type: "dropdown",
-            label: "Product",
+            label: "Products",
             position: "left",
             items: [
-              {
-                label: "How Does It Work",
-                to: "/docs/how-does-it-work",
-              },
-              {
-                label: "White Paper",
-                to: "/whitepaper",
-              },
-              {
-                label: "vs MinIO",
-                to: "/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio",
-              },
-              {
-                label: "vs MinIO & InfluxDB",
-                to: "/blog/comparison/iot/reductstore-benchmark",
-              },
-              {
-                label: "vs TimescaleDB",
-                to: "/blog/comparisons/iot/reductstore-vs-timescaledb",
-              },
-              {
-                label: "vs MongoDB",
-                to: "/blog/comparisons/iot/reductstore-vs-mongodb",
-              },
-              {
-                label: "Cloud Solution",
-                to: "/solutions/cloud",
-              },
+              ...products.map(({ title, link }) => ({
+                label: title,
+                to: link,
+              })),
             ],
           },
           {
@@ -359,30 +332,22 @@ const config = {
             })),
           },
           {
+            label: "Docs",
+            to: "/docs/getting-started",
+            activeBaseRegex: "/docs/",
+            position: "left",
+          },
+          {
             type: "dropdown",
             label: "Developers",
             position: "left",
             items: [
-              {
-                label: "Download",
-                to: "/download",
-              },
-              {
-                label: "Documentation",
-                to: "/docs/getting-started",
-              },
-              {
-                label: "Playground",
-                to: "/datasets",
-              },
-              {
-                label: "Source Code",
-                href: "https://github.com/reductstore/reductstore",
-              },
-              {
-                label: "Community",
-                href: "https://community.reduct.store",
-              },
+              { label: "Download", to: "/download" },
+              { label: "Integrations", to: "/integrations" },
+              { label: "Comparisons", to: "/compare" },
+              { label: "White paper", to: "/whitepaper" },
+              { label: "Playground", to: "/datasets" },
+              { label: "Community", href: "https://community.reduct.store" },
             ],
           },
           {
@@ -408,95 +373,41 @@ const config = {
             className: "header-github-link",
             "aria-label": "GitHub repository",
           },
+          {
+            type: "html",
+            position: "right",
+            className: "navbar-sign-in",
+            value:
+              '<a class="navbar__link" href="https://account.reduct.store">Sign in</a>',
+          },
         ],
       },
       footer: {
         style: "dark",
         links: [
           {
-            title: "Product & Solutions",
-            items: [
-              {
-                label: "White Paper",
-                to: "/whitepaper",
-              },
-              {
-                label: "vs MinIO",
-                to: "/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio",
-              },
-              {
-                label: "vs MinIO & InfluxDB",
-                to: "/blog/comparison/iot/reductstore-benchmark",
-              },
-              {
-                label: "vs TimescaleDB",
-                to: "/blog/comparisons/iot/reductstore-vs-timescaledb",
-              },
-              {
-                label: "vs MongoDB",
-                to: "/blog/comparisons/iot/reductstore-vs-mongodb",
-              },
-              {
-                label: "Cloud Storage Solution",
-                to: "/solutions/cloud",
-              },
-              {
-                label: "Robotics Data",
-                to: "/blog/database-for-robotics",
-              },
-              {
-                label: "DAQ for Manufacturing",
-                to: "/blog/daq-manufacture-system",
-              },
-              {
-                label: "Computer Vision",
-                to: "/blog/computer-vision-applications",
-              },
-              {
-                label: "Vibration Data",
-                to: "/blog/how-to-store-vibration-sensor-data",
-              },
-              {
-                label: "IIoT (MQTT)",
-                to: "/blog/advice/database/mqtt-data-storage",
-              },
-            ],
+            title: "Products",
+            items: products.map(({ title, link }) => ({
+              label: title,
+              to: link,
+            })),
+          },
+          {
+            title: "Use Cases",
+            items: useCases.map(({ title, link }) => ({
+              label: title,
+              to: link,
+            })),
           },
           {
             title: "Developers",
             items: [
-              {
-                label: "Getting Started",
-                to: "/docs/getting-started",
-              },
-              {
-                label: "How Does It Work",
-                to: "/docs/how-does-it-work",
-              },
-              {
-                label: "Data Ingestion",
-                href: "/docs/guides/data-ingestion",
-              },
-              {
-                label: "Data Querying",
-                href: "/docs/guides/data-querying",
-              },
-              {
-                label: "Data Replication",
-                href: "/docs/guides/data-replication",
-              },
-              {
-                label: "HTTP API Reference",
-                href: "/docs/http-api",
-              },
-              {
-                label: "Playground",
-                to: "/datasets",
-              },
-              {
-                label: "Download",
-                to: "/download",
-              },
+              { label: "Docs", to: "/docs/getting-started" },
+              { label: "Download", to: "/download" },
+              { label: "Integrations", to: "/integrations" },
+              { label: "Comparisons", to: "/compare" },
+              { label: "White paper", to: "/whitepaper" },
+              { label: "Playground", to: "/datasets" },
               {
                 label: "llms.txt",
                 to: "pathname:///llms.txt",
@@ -507,34 +418,19 @@ const config = {
           {
             title: "Company",
             items: [
-              {
-                label: "Contact Us",
-                to: "/contact",
-              },
-              {
-                label: "About",
-                to: "/about",
-              },
-              {
-                label: "Imprint",
-                to: "/imprint",
-              },
-              {
-                label: "Privacy Policy",
-                to: "/privacy",
-              },
-              {
-                label: "Terms And Conditions",
-                to: "/terms",
-              },
+              { label: "About", to: "/about" },
+              { label: "Contact", to: "/contact" },
+              { label: "Security", to: "/security" },
+              { label: "Blog", to: "/blog" },
             ],
           },
           {
             title: "Follow Us",
             items: [
+              { label: "Community", href: "https://community.reduct.store" },
               {
-                label: "Discourse",
-                href: "https://community.reduct.store",
+                label: "GitHub",
+                href: "https://github.com/reductstore/reductstore",
               },
               {
                 label: "LinkedIn",
@@ -544,14 +440,10 @@ const config = {
                 label: "YouTube",
                 href: "https://www.youtube.com/@ReductStore",
               },
-              {
-                label: "GitHub",
-                href: "https://github.com/reductstore/reductstore",
-              },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} ReductSoftware UG`,
+        copyright: `<span>© ${new Date().getFullYear()} ReductSoftware UG</span> <a href="/imprint">Imprint</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a>`,
       },
       prism: {
         theme: prismThemes.github,
@@ -560,7 +452,7 @@ const config = {
       },
       colorMode: {
         defaultMode: "light",
-        disableSwitch: false,
+        disableSwitch: true,
         respectPrefersColorScheme: false,
       },
     }),

@@ -1,0 +1,133 @@
+.section {
+  margin: 5rem 0;
+}
+
+.title {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  text-align: left;
+  font: inherit;
+  color: var(--reduct-dimmed);
+  background: none;
+  cursor: pointer;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text {
+  display: none;
+  font-size: 1rem;
+  color: var(--reduct-primary-text);
+}
+
+.step:hover {
+  color: var(--ifm-heading-color);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.steps .active {
+  min-height: 6.5rem;
+  border-left-color: var(--reduct-accent);
+  color: var(--ifm-heading-color);
+}
+
+.active .text {
+  display: block;
+}
+
+.stage {
+  overflow: hidden;
+  padding-bottom: 1.25rem;
+  border: 1px solid var(--reduct-line);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.scene {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.75rem 1.75rem 1.25rem;
+}
+
+.stageText {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .steps .step {
+    min-height: 44px;
+    padding: 0.25rem;
+    border-bottom: 3px solid transparent;
+    border-left: 0;
+    text-align: center;
+  }
+
+  .steps .active {
+    border-bottom-color: var(--reduct-accent);
+  }
+
+  .name {
+    font-size: 0.95rem;
+  }
+
+  .active .text {
+    display: none;
+  }
+
+  .stageText {
+    display: block;
+    min-height: 3em;
+    margin: 0;
+    padding: 0 1.25rem 0.75rem;
+  }
+
+  .scene {
+    padding: 1rem 1rem 0.75rem;
+  }
+}

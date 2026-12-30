@@ -330,8 +330,12 @@ function reductSide(
       objectsPerRecord: config.block.backendOpsPerBlock / (pack * batch),
     };
   });
+  // One instance is free up to 1 TB. A paid subscription bills all stored data,
+  // with a minimum of 1 TB.
+  const free =
+    config.instances === 1 && workload.retainedTb <= config.licenseMinTb;
   const licensedTb =
-    workload.retainedTb > 0
+    workload.retainedTb > 0 && !free
       ? Math.max(workload.retainedTb, config.licenseMinTb)
       : 0;
   const components: CostComponent[] = [

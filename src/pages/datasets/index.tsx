@@ -1,9 +1,9 @@
 import React, { JSX } from "react";
-import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
+import useBrokenLinks from "@docusaurus/useBrokenLinks";
+import ProductPage from "@site/src/components/shared/ProductPage";
 import CodeBlock from "@theme/CodeBlock";
 import clsx from "clsx";
-import SimpleHeader from "@site/src/components/shared/SimpleHeader";
 import rosJson from "!!raw-loader!./_examples/ros_json.py";
 import rosJpeg from "!!raw-loader!./_examples/ros_jpeg.py";
 import rosLabels from "!!raw-loader!./_examples/ros_labels.py";
@@ -89,7 +89,7 @@ const GROUPS: { title: string; bucket: string; examples: Example[] }[] = [
         id: "ros-labels",
         title: "Filter by label",
         summary:
-          "Only colour camera frames recorded while the GPS altitude label was between 110 and 120 m.",
+          "Only color camera frames recorded while the GPS altitude label was between 110 and 120 m.",
         file: "ros_labels.py",
         code: rosLabels,
         output: `1790784328478195 118.0331 50676
@@ -205,7 +205,7 @@ const BUCKETS = [
     text: "A boat on the Charles River in Boston, recorded with ROS 2 and replayed live.",
     image: "/img/playground/orion-camera.jpg",
     entries: [
-      ["right_camera/image_color/compressed", "colour camera"],
+      ["right_camera/image_color/compressed", "color camera"],
       ["right_ir/rotated/image_raw", "infrared camera"],
       ["Pablo05/sensor/gps/fix", "GPS"],
       ["Pablo05/odom", "odometry"],
@@ -259,6 +259,8 @@ function snippet(code: string): string {
 }
 
 function ExampleCard({ example }: { example: Example }) {
+  // Tells the link checker of the build about this jump target.
+  useBrokenLinks().collectAnchor(example.id);
   return (
     <article className={styles.example} id={example.id}>
       <h3>{example.title}</h3>
@@ -303,124 +305,111 @@ function ExampleCard({ example }: { example: Example }) {
 
 export default function Playground(): JSX.Element {
   return (
-    <Layout
+    <ProductPage
       title="Playground"
       description="Query live ROS 2 robot data, factory telemetry, and labeled image datasets on a public ReductStore server. Short Python examples with their expected output."
+      name="Playground"
+      intro="A public ReductStore with live ROS 2 robot data, a factory line and labeled images. Copy an example and run it."
+      primary={{ label: "Open ReductConsole", to: SERVER }}
+      secondary={{ label: "Get started", to: "/docs/getting-started" }}
     >
-      <main>
-        <SimpleHeader pageTitle="Playground" />
-        <div className="container">
-          <p className={styles.intro}>
-            A public ReductStore server with live ROS 2 robot data, a factory
-            line, and labeled image datasets. Every example below reads the past
-            hour, one record every 30 seconds.
-          </p>
-
-          <dl className={styles.connection}>
-            <div>
-              <dt>Server</dt>
-              <dd>
-                <code>{SERVER}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>Read-only token</dt>
-              <dd>
-                <code>{TOKEN}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>Python SDK</dt>
-              <dd>
-                <code>pip install reduct-py</code>
-              </dd>
-            </div>
-          </dl>
-
-          <p className={styles.setupIntro}>
-            Each example below runs inside this setup, which reads the past
-            hour:
-          </p>
-          <CodeBlock language="python">{SETUP}</CodeBlock>
-
-          <h2 className={styles.sectionTitle}>What&apos;s on the server</h2>
-          <div className={styles.buckets}>
-            {BUCKETS.map((bucket) => (
-              <a
-                key={bucket.name}
-                href={`#${bucket.name}`}
-                className={styles.bucket}
-                aria-label={`${bucket.title}: see the ${bucket.name} examples`}
-              >
-                {bucket.image && (
-                  <img
-                    src={bucket.image}
-                    alt=""
-                    className={styles.bucketImage}
-                  />
-                )}
-                <div className={styles.bucketBody}>
-                  <h3>
-                    {bucket.title} <code>{bucket.name}</code>
-                  </h3>
-                  <p>{bucket.text}</p>
-                  <ul>
-                    {bucket.entries.map(([entry, what]) => (
-                      <li key={entry}>
-                        <code>{entry}</code> {what}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className={styles.bucketLink}>
-                    See examples <span aria-hidden="true">↓</span>
-                  </span>
-                </div>
-              </a>
-            ))}
+      <div className={styles.page}>
+        <dl className={styles.connection}>
+          <div>
+            <dt>Server</dt>
+            <dd>
+              <code>{SERVER}</code>
+            </dd>
           </div>
+          <div>
+            <dt>Read only token</dt>
+            <dd>
+              <code>{TOKEN}</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Python SDK</dt>
+            <dd>
+              <code>pip install reduct-py</code>
+            </dd>
+          </div>
+        </dl>
 
-          {GROUPS.map((group) => (
-            <section
-              key={group.title}
-              id={group.bucket}
-              className={styles.group}
+        <p className={styles.setupIntro}>
+          Each example runs inside this setup. It reads the past hour, one
+          record every 30 seconds:
+        </p>
+        <CodeBlock language="python">{SETUP}</CodeBlock>
+
+        <h2 className={styles.sectionTitle}>What&apos;s on the server</h2>
+        <div className={styles.buckets}>
+          {BUCKETS.map((bucket) => (
+            <a
+              key={bucket.name}
+              href={`#${bucket.name}`}
+              className={styles.bucket}
+              aria-label={`${bucket.title}: see the ${bucket.name} examples`}
             >
-              <h2 className={styles.sectionTitle}>
-                {group.title} <code>{group.bucket}</code>
-              </h2>
-              <div className={styles.examples}>
-                {group.examples.map((example) => (
-                  <ExampleCard key={example.id} example={example} />
-                ))}
+              {bucket.image && (
+                <img src={bucket.image} alt="" className={styles.bucketImage} />
+              )}
+              <div className={styles.bucketBody}>
+                <h3>
+                  {bucket.title} <code>{bucket.name}</code>
+                </h3>
+                <p>{bucket.text}</p>
+                <ul>
+                  {bucket.entries.map(([entry, what]) => (
+                    <li key={entry}>
+                      <code>{entry}</code> {what}
+                    </li>
+                  ))}
+                </ul>
+                <span className={styles.bucketLink}>
+                  See examples <span aria-hidden="true">↓</span>
+                </span>
               </div>
-            </section>
+            </a>
           ))}
-
-          <h2 className={styles.sectionTitle}>Use it in your tools</h2>
-          <div className={styles.tools}>
-            <Link className="button button--primary button--lg" to={SERVER}>
-              Open the Web Console
-            </Link>
-            <Link
-              className="button button--secondary button--lg"
-              to="/docs/integrations/grafana"
-            >
-              Connect Grafana
-            </Link>
-            <Link
-              className="button button--secondary button--lg"
-              to="/docs/ros/using-foxglove"
-            >
-              Open in Foxglove
-            </Link>
-          </div>
-
-          <p className={styles.footnote}>
-            The factory line is simulated. Need another kind of data?{" "}
-            <Link to="/contact">Tell us</Link>.
-          </p>
         </div>
-      </main>
-    </Layout>
+
+        {GROUPS.map((group) => (
+          <section key={group.title} id={group.bucket} className={styles.group}>
+            <h2 className={styles.sectionTitle}>
+              {group.title} <code>{group.bucket}</code>
+            </h2>
+            <div className={styles.examples}>
+              {group.examples.map((example) => (
+                <ExampleCard key={example.id} example={example} />
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <h2 className={styles.sectionTitle}>Use it in your tools</h2>
+        <div className={styles.tools}>
+          <Link className="button button--primary button--lg" to={SERVER}>
+            Open ReductConsole
+          </Link>
+          <Link
+            className="button button--secondary button--lg"
+            to="/docs/integrations/grafana"
+          >
+            Connect Grafana
+          </Link>
+          <Link
+            className="button button--secondary button--lg"
+            to="/docs/ros/using-foxglove"
+          >
+            Open in Foxglove
+          </Link>
+        </div>
+
+        <p className={styles.footnote}>
+          The factory line is simulated. Need another kind of data?{" "}
+          <Link to="/contact">Tell us</Link>.
+        </p>
+      </div>
+    </ProductPage>
   );
 }

@@ -1,0 +1,49 @@
+/* The row fades out on both sides. */
+.window {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 90s linear infinite;
+}
+
+.window:hover .track,
+.paused .track {
+  animation-play-state: paused;
+}
+
+.half {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .half[aria-hidden] {
+    display: none;
+  }
+}

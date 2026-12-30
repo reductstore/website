@@ -4,32 +4,25 @@ import styles from "./styles.module.css";
 
 const logos = [
   {
-    image: require("@site/static/img/companies/insaion.webp").default,
+    image: require("@site/static/img/companies/mono/insaion.webp").default,
     alt: "INSAION",
     name: "INSAION",
     href: "https://www.insaion.com/blog/reductstore-edge-recording/",
-    role: "Fleet edge recording",
+    role: "Our partner for fleet edge recording",
   },
   {
     image: require("@site/static/img/integrations/ubuntu.png").default,
     alt: "Ubuntu",
     name: "Ubuntu",
     href: "https://canonical-robotics.readthedocs-hosted.com/en/latest/explanations/observability/what-is-cos-for-robotics/",
-    role: "Canonical Observability Stack",
-  },
-  {
-    image: require("@site/static/img/integrations/mcap.webp").default,
-    alt: "MCAP",
-    name: "MCAP",
-    href: "https://mcap.dev/",
-    role: "Robotics log format",
+    role: "Works with the Canonical Observability Stack",
   },
   {
     image: require("@site/static/img/integrations/zenoh.png").default,
     alt: "Zenoh",
     name: "Zenoh",
     href: "https://zenoh.io/blog/2026-05-13-reductstore/",
-    role: "Robot middleware",
+    role: "ReductStore joins your Zenoh network",
   },
 ];
 

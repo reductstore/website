@@ -6,7 +6,7 @@ export const PRESETS: WorkloadPreset[] = [
     id: "mobile-robot",
     name: "Mobile robot",
     unitLabel: "Mobile robots",
-    competitor: "foxglove",
+    competitor: "timescale",
     units: 10,
     recordingHoursPerDay: 8,
     retention: {
@@ -28,7 +28,7 @@ export const PRESETS: WorkloadPreset[] = [
       {
         id: "mobile-robot-1",
         dataClass: "blob",
-        name: "LiDAR",
+        name: "Lidar",
         enabled: true,
         count: 1,
         frequencyHz: 10,
@@ -67,7 +67,7 @@ export const PRESETS: WorkloadPreset[] = [
     id: "autonomous-vehicle",
     name: "Autonomous vehicle",
     unitLabel: "Vehicles",
-    competitor: "foxglove",
+    competitor: "timescale",
     units: 5,
     recordingHoursPerDay: 8,
     retention: {
@@ -89,7 +89,7 @@ export const PRESETS: WorkloadPreset[] = [
       {
         id: "autonomous-vehicle-1",
         dataClass: "blob",
-        name: "LiDAR",
+        name: "Lidar",
         enabled: true,
         count: 2,
         frequencyHz: 10,
@@ -128,7 +128,7 @@ export const PRESETS: WorkloadPreset[] = [
     id: "drone",
     name: "Drone",
     unitLabel: "Drones",
-    competitor: "foxglove",
+    competitor: "timescale",
     units: 10,
     recordingHoursPerDay: 4,
     retention: {
@@ -150,7 +150,7 @@ export const PRESETS: WorkloadPreset[] = [
       {
         id: "drone-1",
         dataClass: "blob",
-        name: "LiDAR",
+        name: "Lidar",
         enabled: true,
         count: 1,
         frequencyHz: 10,
@@ -189,7 +189,7 @@ export const PRESETS: WorkloadPreset[] = [
     id: "industrial-robot",
     name: "Industrial robot",
     unitLabel: "Industrial robots",
-    competitor: "foxglove",
+    competitor: "timescale",
     units: 25,
     recordingHoursPerDay: 16,
     retention: {

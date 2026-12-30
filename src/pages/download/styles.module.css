@@ -1,5 +1,10 @@
-.introText {
-  margin-bottom: 3rem;
-  font-size: var(--reduct-font-size-subtitle);
-  max-width: 720px;
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-top: 4rem;
+}
+
+.parts > section {
+  min-width: 0;
 }

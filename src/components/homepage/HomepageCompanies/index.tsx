@@ -1,57 +1,44 @@
 import React from "react";
+import type { JSX } from "react";
+import SlowRow from "../SlowRow";
 import styles from "./styles.module.css";
 
 const companies = [
   {
-    image: require("@site/static/img/companies/panda.webp").default,
+    image: require("@site/static/img/companies/mono/panda.webp").default,
     alt: "PANDA Logo",
   },
   {
-    image: require("@site/static/img/companies/mounte.webp").default,
+    image: require("@site/static/img/companies/mono/mounte.webp").default,
     alt: "Mounte Logo",
   },
   {
-    image: require("@site/static/img/companies/metric_space.webp").default,
+    image: require("@site/static/img/companies/mono/metric_space.webp").default,
     alt: "Metric Space Logo",
   },
   {
-    image: require("@site/static/img/companies/hcs.webp").default,
-    alt: "HCS Digital Logo",
-  },
-  {
-    image: require("@site/static/img/companies/rotec.webp").default,
+    image: require("@site/static/img/companies/mono/rotec.webp").default,
     alt: "ROTEC Logo",
   },
   {
-    image: require("@site/static/img/companies/insaion.webp").default,
+    image: require("@site/static/img/companies/mono/insaion.webp").default,
     alt: "INSAION Logo",
   },
   {
-    image: require("@site/static/img/companies/caneduvdev.webp").default,
-    alt: "CanEduvDev Logo",
+    image: require("@site/static/img/companies/mono/caneduvdev.webp").default,
+    alt: "CanEduDev Logo",
   },
 ];
 
-const loopCompanies = [...companies, ...companies];
-
-function HomepageCompanies() {
+/** The logos in one slow row, against the direction of the quotes. */
+export default function HomepageCompanies(): JSX.Element {
   return (
-    <section className={styles.companiesSection}>
-      <div className={styles.companiesWrapper}>
-        <div className={styles.companiesTrack}>
-          {loopCompanies.map((company, index) => (
-            <div key={index} className={styles.companyBox}>
-              <img
-                src={company.image}
-                alt={company.alt}
-                className={styles.companyImage}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className={styles.companies}>
+      <SlowRow seconds={60} toRight className={styles.logos}>
+        {companies.map(({ image, alt }) => (
+          <img key={alt} src={image} alt={alt} />
+        ))}
+      </SlowRow>
+    </div>
   );
 }
-
-export default HomepageCompanies;

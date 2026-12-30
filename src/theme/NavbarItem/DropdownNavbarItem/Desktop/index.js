@@ -2,45 +2,39 @@ import React, { useState, useRef, useEffect, useId } from "react";
 import clsx from "clsx";
 import NavbarNavLink from "@theme/NavbarItem/NavbarNavLink";
 import Link from "@docusaurus/Link";
+import products from "@site/src/data/products";
 import useCases from "@site/src/data/useCases";
 import { ICONS } from "@site/src/data/icons";
 import styles from "./styles.module.css";
 
 /** One-line descriptions keyed by the item's `to` or `href`. */
 const DESCRIPTIONS = {
-  // Product
-  "/docs/how-does-it-work": "Architecture and core concepts",
-  "/whitepaper": "Technical deep-dive paper",
-  "/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio":
-    "Benchmark vs MinIO for blob storage",
-  "/blog/comparison/iot/reductstore-benchmark": "Benchmark vs MinIO & InfluxDB",
-  "/blog/comparisons/iot/reductstore-vs-timescaledb": "Compared to TimescaleDB",
-  "/blog/comparisons/iot/reductstore-vs-mongodb": "Compared to MongoDB",
-  "/solutions/cloud": "Managed cloud deployments",
   // Developers
   "/download": "Binaries, Docker images, and packages",
   "/docs/getting-started": "Guides, API reference, and SDK docs",
+  "/integrations": "ROS, MQTT, Zenoh, S3, PyTorch",
+  "/grafana": "Dashboards and alerts",
+  "/compare": "Files, MinIO, time series databases",
   "/datasets": "Live robot, factory, and image data to query",
   "https://github.com/reductstore/reductstore": "Open source, Apache-2.0",
   "https://community.reduct.store": "Forums, Discord, and GitHub issues",
-  ...Object.fromEntries(useCases.map(({ link, data }) => [link, data])),
+  ...Object.fromEntries(
+    [...products, ...useCases].map(({ link, data }) => [link, data]),
+  ),
 };
 
 const ICON_NAMES = {
-  "/docs/how-does-it-work": "LuBookOpen",
-  "/whitepaper": "LuFileText",
-  "/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio":
-    "LuScale",
-  "/blog/comparison/iot/reductstore-benchmark": "LuScale",
-  "/blog/comparisons/iot/reductstore-vs-timescaledb": "LuScale",
-  "/blog/comparisons/iot/reductstore-vs-mongodb": "LuScale",
-  "/solutions/cloud": "LuCloud",
+  "/integrations": "LuLayers",
+  "/grafana": "LuActivity",
+  "/compare": "LuScale",
   "/download": "LuDownload",
   "/docs/getting-started": "LuBook",
   "/datasets": "LuDatabase",
   "https://github.com/reductstore/reductstore": "LuCode",
   "https://community.reduct.store": "LuUsers",
-  ...Object.fromEntries(useCases.map(({ link, icon }) => [link, icon])),
+  ...Object.fromEntries(
+    [...products, ...useCases].map(({ link, icon }) => [link, icon]),
+  ),
 };
 
 export default function DropdownNavbarItemDesktop({
