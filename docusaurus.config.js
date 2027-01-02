@@ -378,7 +378,7 @@ const config = {
             position: "right",
             className: "navbar-sign-in",
             value:
-              '<a class="navbar__link" href="https://account.reduct.store">Sign in</a>',
+              '<a class="navbar__link" href="https://account.reduct.store/sign-in">Sign in</a>',
           },
         ],
       },

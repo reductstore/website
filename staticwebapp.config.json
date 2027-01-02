@@ -51,7 +51,7 @@
     },
     {
       "route": "/pro/success",
-      "redirect": "https://account.reduct.store",
+      "redirect": "https://account.reduct.store/sign-in",
       "statusCode": 302
     },
     {
