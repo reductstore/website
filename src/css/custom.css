@@ -30,6 +30,8 @@
 
   /* Surfaces */
   --reduct-surface-0: #ffffff;
+  /* The thin line around every box. Boxes are white, never tinted. */
+  --reduct-line: rgba(43, 5, 72, 0.14);
   --reduct-surface-1: #f0f0f0;
 
   /* Accent */
@@ -119,20 +121,6 @@ img {
 .navbar__brand:hover .navbar__title,
 .navbar__brand:focus .navbar__title {
   color: inherit;
-}
-.navbar__logo {
-  position: relative;
-}
-.navbar__logo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: currentColor; /* <-- matches .navbar__brand color */
-  -webkit-mask: url("/img/logo.svg") center / contain no-repeat;
-  mask: url("/img/logo.svg") center / contain no-repeat;
-}
-.navbar__logo img {
-  opacity: 0;
 }
 .navbar__logo img {
   height: 100%;
@@ -362,26 +350,10 @@ article .markdown svg.svgbob text {
   font-family: var(--ifm-font-family-monospace);
 }
 
-/* News announcement bar: a bit larger than the default */
-div[class*="announcementBar_"] {
-  --docusaurus-announcement-bar-height: auto;
-  min-height: 3rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-div[class*="announcementBarContent_"] a {
-  color: inherit;
-  text-decoration: underline;
-}
-/* Navbar right-side item order: search → color mode → version → GitHub */
+/* Navbar right-side item order: search → version → GitHub → sign in */
 .navbar__items--right [class*="searchBar"],
 .navbar__items--right [class*="navbarSearchContainer"] {
   order: 1;
-}
-
-.navbar__items--right [class*="colorModeToggle"] {
-  order: 2;
 }
 
 .navbar__items--right .dropdown {
@@ -390,6 +362,18 @@ div[class*="announcementBarContent_"] a {
 
 .navbar__items--right .header-github-link {
   order: 4;
+}
+
+.navbar__items--right .navbar-sign-in {
+  order: 5;
+}
+
+/* In the phone menu, in line with the other entries. */
+.menu__list-item.navbar-sign-in .navbar__link {
+  display: block;
+  padding: var(--ifm-menu-link-padding-vertical)
+    var(--ifm-menu-link-padding-horizontal);
+  color: var(--ifm-menu-color);
 }
 
 /* Collapse desktop navigation before its labels or brand need to compress. */
@@ -401,4 +385,10 @@ div[class*="announcementBarContent_"] a {
   .navbar__item {
     display: none;
   }
+}
+
+/* The legal links at the bottom of the page. */
+.footer__copyright a {
+  margin-left: 1.25rem;
+  color: var(--ifm-footer-link-color);
 }

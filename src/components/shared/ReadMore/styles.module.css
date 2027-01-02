@@ -1,0 +1,27 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  margin: 0;
+  border-top: 1px solid var(--reduct-line);
+}
+
+.list li:last-child {
+  border-bottom: 1px solid var(--reduct-line);
+}
+
+.list a {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.9rem 0.25rem;
+  font-weight: 600;
+}
+
+.list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

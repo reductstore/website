@@ -59,7 +59,7 @@ ReductStore supports native cloud storage backends for both [**Amazon S3 and Azu
 | Tiered access      | Recent data stays in the local cache for fast reads. Older data lives in the cloud bucket. |
 | Read replicas      | Add read only replicas pointing at the same S3 bucket, close to your consumers.            |
 
-For records around 100KB (e.g. JPEG images), ReductStore can be >10x faster than traditional time-indexed object stores at a fraction of the cost.
+With records of 100 KB, such as JPEG images, ReductStore wrote 10x faster than [**TimescaleDB**](/blog/comparisons/iot/reductstore-vs-timescaledb) and 12x faster than [**MinIO**](/blog/comparisons/computer-vision/iot/performance-comparison-reductstore-vs-minio) in our tests.
 
 ### Visualize ROS Data in Grafana
 

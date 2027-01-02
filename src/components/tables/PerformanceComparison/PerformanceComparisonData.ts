@@ -1,3 +1,5 @@
+/** How much faster ReductStore is, in percent: (ReductStore / other - 1) * 100,
+ * from the records per second in the benchmark posts. */
 export interface IPerformanceComparisonData {
   url: string;
   title: string;
@@ -19,7 +21,7 @@ export const PerformanceComparisonData: Record<
       {
         recordSize: "1 MB",
         readSpeed: "+671%",
-        writeSpeed: "+1604%",
+        writeSpeed: "+1504%",
       },
       {
         recordSize: "100 KB",
@@ -70,23 +72,23 @@ export const PerformanceComparisonData: Record<
     table: [
       {
         recordSize: "1 MB",
-        readSpeed: "+291%",
-        writeSpeed: "+936%",
+        readSpeed: "+191%",
+        writeSpeed: "+838%",
       },
       {
         recordSize: "100 KB",
-        readSpeed: "+1552%",
-        writeSpeed: "+1288%",
+        readSpeed: "+1451%",
+        writeSpeed: "+1188%",
       },
       {
         recordSize: "10 KB",
-        readSpeed: "+6170%",
-        writeSpeed: "+1629%",
+        readSpeed: "+6070%",
+        writeSpeed: "+1530%",
       },
       {
         recordSize: "1 KB",
-        readSpeed: "+8310%",
-        writeSpeed: "+1400%",
+        readSpeed: "+8209%",
+        writeSpeed: "+1407%",
       },
     ],
   },

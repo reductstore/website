@@ -1,21 +1,12 @@
 .partners {
-  margin-bottom: 5rem;
-  text-align: center;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 7rem;
+  gap: 2rem 4.5rem;
+  align-items: center;
 }
 
 .partnerImage {
-  max-width: 250px;
-  height: 90px;
-  border-radius: 12px;
-}
-
-@media (max-width: 768px) {
-  .partners {
-    gap: 3rem;
-  }
+  max-width: 220px;
+  height: 72px;
+  object-fit: contain;
 }

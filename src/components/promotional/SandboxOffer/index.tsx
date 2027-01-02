@@ -1,4 +1,5 @@
 import Link from "@docusaurus/Link";
+import { ACCOUNT_URL } from "@site/src/lib/links";
 import Admonition from "@theme/Admonition";
 
 const SandboxOffer = () => {
@@ -7,9 +8,9 @@ const SandboxOffer = () => {
       <Admonition type="info" title="Get Started for Free">
         <p>
           Get your own ReductStore environment with{" "}
-          <strong>10GB free cloud storage</strong> or a{" "}
-          <strong>demo license for on-premise</strong> deployment — no credit
-          card required.
+          <strong>10GB free cloud storage</strong> or use{" "}
+          <strong>Pro on your own hardware</strong>. Your first instance is free
+          up to 1 TB.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <Link
@@ -21,10 +22,10 @@ const SandboxOffer = () => {
           </Link>
           <Link
             className="button button--secondary"
-            to="/enterprise"
+            to={ACCOUNT_URL}
             style={{ textDecoration: "none" }}
           >
-            Request Demo License
+            Use Pro
           </Link>
         </div>
       </Admonition>

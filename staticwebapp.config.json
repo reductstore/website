@@ -1,4 +1,7 @@
 {
+  "platform": {
+    "apiRuntime": "node:22"
+  },
   "mimeTypes": {
     ".xml": "application/xml; charset=utf-8",
     ".html": "text/html; charset=utf-8",
@@ -35,6 +38,36 @@
       "headers": {
         "X-Robots-Tag": "noindex"
       }
+    },
+    {
+      "route": "/architecture-review",
+      "redirect": "/contact",
+      "statusCode": 301
+    },
+    {
+      "route": "/fleet-audit",
+      "redirect": "/contact",
+      "statusCode": 301
+    },
+    {
+      "route": "/pro/success",
+      "redirect": "https://account.reduct.store/sign-in",
+      "statusCode": 302
+    },
+    {
+      "route": "/cra-checklist",
+      "redirect": "/blog/cra-compliant-robotics-data-storage",
+      "statusCode": 301
+    },
+    {
+      "route": "/pdf/whitepaper/ReductStore_WhitePaper.pdf",
+      "redirect": "/pdf/whitepaper/Reduct_WhitePaper.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/pdf/checklist/*",
+      "redirect": "/blog/cra-compliant-robotics-data-storage",
+      "statusCode": 301
     },
     {
       "route": "/docs",

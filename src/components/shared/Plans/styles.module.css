@@ -1,0 +1,36 @@
+.section {
+  margin-top: 5rem;
+}
+
+.title {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.section.center {
+  margin: 6rem 0;
+}
+
+.center .title {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+@media (max-width: 996px) {
+  .section {
+    margin-top: 4rem;
+  }
+
+  .section.center {
+    margin: 4rem 0;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .center .title {
+    font-size: 1.75rem;
+  }
+}

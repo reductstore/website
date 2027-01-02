@@ -1,24 +1,19 @@
 .logos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
 .logoCard {
   color: inherit;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+  transition: border-color 160ms ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0.75rem 0.75rem 1.25rem;
   border-radius: 12px;
   background-color: var(--reduct-surface-0);
-  border: 1px solid rgba(43, 5, 72, 0.1);
-  box-shadow:
-    0 1px 2px rgba(43, 5, 72, 0.04),
-    0 8px 24px rgba(43, 5, 72, 0.06);
+  border: 1px solid var(--reduct-line);
 }
 
 .logoBox {
@@ -65,7 +60,7 @@
 
 @media (max-width: 996px) {
   .logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
 
@@ -77,10 +72,7 @@
 .logoCard:hover {
   color: inherit;
   text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow:
-    0 1px 2px rgba(43, 5, 72, 0.06),
-    0 12px 32px rgba(43, 5, 72, 0.1);
+  border-color: var(--ifm-color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

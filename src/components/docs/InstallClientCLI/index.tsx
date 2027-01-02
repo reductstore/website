@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { JSX } from "react";
-import clsx from "clsx";
+import TabRow from "@site/src/components/shared/TabRow";
 import styles from "./styles.module.css";
 
 import LinuxInstall from "./LinuxInstall";
@@ -9,25 +9,19 @@ import WindowsInstall from "./WindowsInstall";
 import CargoInstall from "@site/src/components/docs/InstallClientCLI/CargoInstall";
 
 export default function InstallReductStore(props): JSX.Element {
+  const Title = props.as ?? "h3";
   const [activeTab, setActiveTab] = useState("linux");
 
   return (
     <>
-      <h3>CLI Client</h3>
-      <ul className={clsx("tabs", styles.tabs)}>
-        {["linux", "macOs", "windows", "cargo"].map((tab) => (
-          <li
-            key={tab}
-            className={clsx(
-              "tabs__item",
-              activeTab === tab && "tabs__item--active",
-            )}
-            onClick={() => setActiveTab(tab)}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </li>
-        ))}
-      </ul>
+      <Title>ReductCLI</Title>
+      <TabRow
+        label="ReductCLI"
+        className={styles.tabs}
+        tabs={["linux", "macOs", "windows", "cargo"]}
+        active={activeTab}
+        onChange={setActiveTab}
+      />
       <div className={styles.tabContent}>
         {activeTab === "linux" && <LinuxInstall {...props} />}
         {activeTab === "macOs" && <MacOSInstall {...props} />}

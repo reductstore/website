@@ -1,0 +1,36 @@
+.section {
+  overflow: hidden;
+  margin: 0 1rem 1rem;
+  padding-top: 4.5rem;
+  border-radius: 24px;
+  text-align: center;
+  background-color: #2b0548;
+}
+
+.title {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  color: #fff;
+}
+
+.scene {
+  margin-top: 2rem;
+}
+
+.scene svg {
+  min-width: 900px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 600px) {
+  .section {
+    margin: 0 0.5rem 0.5rem;
+    padding-top: 3rem;
+    border-radius: 16px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+}

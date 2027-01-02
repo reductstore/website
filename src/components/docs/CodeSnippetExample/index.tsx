@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import clsx from "clsx";
+import TabRow from "@site/src/components/shared/TabRow";
 import styles from "./styles.module.css";
 import CodeBlock from "@theme/CodeBlock";
 
@@ -34,38 +34,18 @@ const getLanguageClass = (languageKey) => {
   return languageClassMap[languageKey] || "language-none";
 };
 
-const getLanguageName = (languageKey) => {
-  const languageNameMap = {
-    python: "Python",
-    javascript: "JavaScript",
-    go: "Go",
-    cplusplus: "C++",
-    rust: "Rust",
-    curl: "cURL",
-  };
-
-  return languageNameMap[languageKey] || "";
-};
-
 export default function CodeSnippetExample() {
   const [activeTab, setActiveTab] = useState("python");
 
   return (
     <>
-      <ul className={clsx("tabs", styles.tabs)}>
-        {Object.keys(codeSnippets).map((language) => (
-          <li
-            key={language}
-            className={clsx("tabs__item", styles.tabsItem, {
-              "tabs__item--active": activeTab === language,
-              [styles.tabsItemActive]: activeTab === language,
-            })}
-            onClick={() => setActiveTab(language)}
-          >
-            {getLanguageName(language)}
-          </li>
-        ))}
-      </ul>
+      <TabRow
+        label="Language"
+        className={styles.tabs}
+        tabs={Object.keys(codeSnippets)}
+        active={activeTab}
+        onChange={setActiveTab}
+      />
 
       {activeTab && (
         <div className={styles.tabContent}>

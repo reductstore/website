@@ -5,6 +5,9 @@
 - Docusaurus site; entry config in `docusaurus.config.js`, navigation in `sidebars.json`.
 - Content: versioned docs in `docs/` and `versioned_docs/`, blog posts in `blog/`, static assets in `static/`, and generated build artifacts in `build/`.
 - UI code lives in `src/` (`components/`, `pages/`, `theme/`, `plugins/`, `store/`, `css/`); keep React components colocated with related data in `src/data/` when possible.
+- Forms: `api/` is an Azure function that puts the website forms into Pipedrive. The inputs are in `src/components/forms/` and must match `api/src/lib/forms.js`.
+- Drawings: `reduct-kit/` holds the robot scenes, block diagrams, logos and the white paper. Start with `reduct-kit/README.md`.
+- Domain, settings and deployment: `DEPLOYMENT.md`.
 - Infrastructure: deployment profiles in `appsvc.yaml` and `staticwebapp.config.json`; tests are lightweight and mostly manual/type-based.
 
 ## Build, Test, and Development Commands
@@ -26,14 +29,17 @@
 
 ## Testing Guidelines
 
-- No formal test suite; rely on `yarn typecheck`, `yarn fmt:check`, and `yarn build` as baseline gates.
+- `yarn test` covers the forms, the calculator and the build plugins. `yarn typecheck`, `yarn fmt:check`, `yarn depcheck` and `yarn build` are the other gates.
 - For content changes, open the dev server and manually verify navigation, code blocks, and external links (lychee config exists in `lychee.toml` if you run link checks locally).
-- When modifying UI, verify responsive layout and dark/light modes where applicable.
+- When modifying UI, verify the layout on phone and desktop. The site has only a light mode.
 
 ## Agent Workflow
 
-- Agents should only edit the requested text/content and must not run builds, checks, tests, or formatting commands.
-- Humans are responsible for running `yarn build`, `yarn typecheck`, `yarn fmt`, `yarn fmt:check`, and other validation commands.
+- Finish the work on your own: edit, run the checks above, fix what fails, look at the changed pages, then open a pull request.
+- `yarn build` downloads the SDK and CLI docs again and rewrites files in `docs/cli`, `docs/reduct-bridge` and `docs/sdk`. Run `git checkout -- docs/cli docs/reduct-bridge docs/sdk` afterwards, unless updating them is the task.
+- Do not change `docs/`, `versioned_docs/` or any URL unless the task asks for it. A page that moves needs a redirect in `staticwebapp.config.json`.
+- Never commit keys. They belong in the Azure settings, see `DEPLOYMENT.md`.
+- Humans merge pull requests, change Azure settings and move the domain.
 
 ## Commit & Pull Request Guidelines
 

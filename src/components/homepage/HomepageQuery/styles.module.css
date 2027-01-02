@@ -1,0 +1,39 @@
+.section {
+  margin: 5rem 0;
+}
+
+.title {
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+.link {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.link {
+  margin: 1.5rem 0 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.columns > * {
+  margin: 0;
+}
+
+@media (max-width: 996px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}

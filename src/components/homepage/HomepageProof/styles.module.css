@@ -1,0 +1,77 @@
+.section {
+  margin: 6rem 0;
+}
+
+.title {
+  margin-bottom: 2.5rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 3rem;
+}
+
+.numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+.numbers dt {
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--reduct-dimmed);
+}
+
+.numbers dd {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ifm-heading-color);
+}
+
+.rating {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  color: var(--ifm-heading-color);
+}
+
+.rating svg {
+  width: 20px;
+  height: 20px;
+  color: #dc8278;
+  fill: currentcolor;
+}
+
+.cases {
+  margin-top: 3rem;
+}
+
+@media (max-width: 996px) {
+  .section {
+    margin: 4rem 0;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .numbers dd {
+    font-size: 1.8rem;
+  }
+}

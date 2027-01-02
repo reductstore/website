@@ -1,48 +1,38 @@
-.testimonials {
-  margin-top: 5rem;
-  margin-bottom: 5rem;
-  overflow: hidden;
-}
-
-.testimonialsWrapper {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-}
-
-.testimonialsTrack {
+/* The same card as on the other pages. */
+.quote {
   display: flex;
-  align-items: flex-start;
-  width: max-content;
-  animation: scroll 120s linear infinite;
-  animation-play-state: running;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: space-between;
+  width: 340px;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--reduct-line);
+  border-radius: 12px;
+  background-color: var(--reduct-surface-0);
 }
 
-.testimonialCard {
-  /*  */
-}
-
-.message {
-  font-style: italic;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  color: var(--ifm-color-content);
-}
-
-.authorInfo {
-  font-size: 0.8rem;
-}
-
-.authorName {
-  font-weight: bold;
+.quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
   color: var(--ifm-font-color-base);
 }
 
-@keyframes scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
+.quote b,
+.quote span {
+  display: block;
+}
+
+.quote span {
+  font-size: 0.9rem;
+  color: var(--reduct-dimmed);
+}
+
+@media (max-width: 996px) {
+  .quote {
+    width: 285px;
+    padding: 1.25rem;
   }
 }

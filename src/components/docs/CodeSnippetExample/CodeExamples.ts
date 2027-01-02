@@ -4,22 +4,21 @@ import asyncio
 from reduct import Client, Bucket
 
 async def main():
-    client = Client('http://127.0.0.1:8383')
+    client = Client("http://127.0.0.1:8383", api_token="my-token")
     bucket: Bucket = await client.create_bucket("my-bucket", exist_ok=True)
 
-    ts = time.time_ns() / 1000
+    ts = time.time_ns() // 1000
     await bucket.write("entry-1", b"Hey!!", ts)
     async with bucket.read("entry-1", ts) as record:
         data = await record.read_all()
         print(data)
 
-loop = asyncio.get_event_loop()
-loop.run_until_complete(main())
+asyncio.run(main())
 `.trim();
 
 export const JavascriptCodeExample = `
 const {Client} = require("reduct-js")
-const client = new Client("http://127.0.0.1:8383");
+const client = new Client("http://127.0.0.1:8383", { apiToken: "my-token" });
 
 const main = async () => {
   const bucket = await client.getOrCreateBucket("bucket");
@@ -83,7 +82,7 @@ using reduct::IBucket;
 using reduct::IClient;
 
 int main() {
-  auto client = IClient::Build("http://127.0.0.1:8383");
+  auto client = IClient::Build("http://127.0.0.1:8383", {.api_token = "my-token"});
   auto [bucket, create_err] = client->GetOrCreateBucket("bucket");
 
   IBucket::Time ts = IBucket::Time::clock::now();
@@ -110,7 +109,10 @@ use tokio;
 async fn main() -> Result<(), ReductError> {
     let timestamp = SystemTime::now();
 
-    let client = ReductClient::builder().url("http://127.0.0.1:8383").build();
+    let client = ReductClient::builder()
+        .url("http://127.0.0.1:8383")
+        .api_token("my-token")
+        .build();
     let bucket = client.create_bucket("test").exist_ok(true).send().await?;
     bucket
         .write_record("entry-1")
@@ -131,16 +133,17 @@ async fn main() -> Result<(), ReductError> {
 `.trim();
 
 export const CurlCodeExample = `
-export API_PATH="http://127.0.0.1:8383/api/v1"
-# Create a bucket
-curl -d "{\"quota_type\":\"FIFO\", \"quota_size\":10000}" \
-  -X POST -a "\${API_PATH}"/b/my_data
+API="http://127.0.0.1:8383/api/v1"
+AUTH="Authorization: Bearer my-token"
 
-# Write some data
-export TIME=\`date +%s000000\`
-curl -d "some_data" \
-  -X POST -a \${API_PATH}/b/my_data/entry_1?ts=\${TIME}
+# Create a bucket with a FIFO quota of 1 GB
+curl -X POST -H "$AUTH" "$API/b/my-bucket" \\
+  -d '{"quota_type": "FIFO", "quota_size": 1000000000}'
 
-# Read the data by using its timestamp
-curl -a \${API_PATH}/b/my_data/entry_1?ts=\${TIME}
+# Write a record, the time is in microseconds
+TS="$(date +%s)000000"
+curl -X POST -H "$AUTH" "$API/b/my-bucket/entry-1?ts=$TS" -d "Hello, World!"
+
+# Read it by its time
+curl -H "$AUTH" "$API/b/my-bucket/entry-1?ts=$TS"
 `.trim();

@@ -1,9 +1,9 @@
-import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import PricingTable from "@site/src/components/shared/PricingTable";
-import SimpleHeader from "@site/src/components/shared/SimpleHeader";
+import ProductPage, { Section } from "@site/src/components/shared/ProductPage";
 import Faq from "@site/src/components/shared/Faq";
 import CostCalculator from "@site/src/components/calculator/CostCalculator";
+import { ACCOUNT_URL } from "@site/src/lib/links";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import {
   type Currency,
@@ -22,119 +22,77 @@ export default function Pricing(): JSX.Element {
   const { portalUrl } = siteConfig.customFields as ReductProCustomFields;
   const currency = useCurrency();
   return (
-    <Layout
+    <ProductPage
       title="Pricing"
-      description="ReductStore pricing: free open source Core, self-serve Pro at €15 or $18 per TB per month, and Enterprise. Estimate your storage cost on AWS S3, Azure Blob, or MinIO."
+      description="Reduct Open Source is free. Reduct Pro costs €15 or $18 per TB and month, with the first instance free up to 1 TB. Reduct Enterprise has a yearly contract."
+      name="Pricing"
+      intro="Start with open source. Use Pro from device to cloud. Enterprise also runs in air gapped networks."
     >
-      <main>
-        <SimpleHeader pageTitle="Pricing" />
-
-        <section className="container">
-          <div className={styles.introSection}>
-            <p className={styles.introText}>
-              Start free with open source Core. Upgrade to Pro when you need the
-              extensions.
-            </p>
-          </div>
-          <PricingTable />
-        </section>
-
-        <SimpleHeader
-          pageTitle="Calculate your data storage cost"
-          pageTitleAs="h2"
-          id="calculator"
-        />
-        <section className="container">
-          <CostCalculator />
-        </section>
-
-        <SimpleHeader pageTitle="Frequently Asked Questions" pageTitleAs="h2" />
-        <section className="container">
-          <Faq faqs={pricingFaqs(currency, portalUrl)} defaultOpenCount={3} />
-        </section>
-      </main>
-    </Layout>
+      <div className={styles.plans}>
+        <PricingTable />
+      </div>
+      <Section id="calculator" title="Calculate your storage cost">
+        <CostCalculator />
+      </Section>
+      <Section title="Questions">
+        <Faq faqs={pricingFaqs(currency, portalUrl)} defaultOpenCount={1} />
+      </Section>
+    </ProductPage>
   );
 }
 
 const pricingFaqs = (currency: Currency, portalUrl?: string) => [
   {
-    question:
-      "What is the difference between ReductStore Core and ReductStore Pro?",
-    answer:
-      "ReductStore Core is the open-source base distributed under Apache-2.0. ReductStore Pro adds commercial extensions, private Docker images and binaries, and a self-serve monthly subscription for business customers.",
+    question: "How is Pro billed?",
+    answer: `Your first instance is free up to ${REDUCTSTORE_MIN_TB} TB. A paid subscription covers all stored data, not only the part above ${REDUCTSTORE_MIN_TB} TB. Example: 1.2 TB cost ${formatCurrency(1200 * REDUCTSTORE_PRICING[currency].perGbMonth, currency, 2)} per month. We bill your peak storage at the end of the month, by card, Apple Pay, Google Pay or Link.`,
   },
   {
-    question: "How does ReductStore Pro licensing work?",
-    answer:
-      "ReductStore Pro is a self-serve monthly subscription for business customers, billed in EUR or USD.",
+    question: "Where do I get the license key?",
+    answer: (
+      <p>
+        In <a href={ACCOUNT_URL}>your account</a>, after the payment.{" "}
+        <Link to="/docs/configuration#license-configuration">
+          How to set the key
+        </Link>
+      </p>
+    ),
   },
   {
-    question: "Can Pro run in the cloud?",
+    question: "Where can Pro run?",
     answer:
-      "Yes. Pro runs wherever you run it: on your own hardware, on edge devices, or in your own AWS, Azure, or other cloud account. It only needs to reach the license server once a day.",
+      "In your own cloud account, on your own hardware, or on edge devices. Once a day, ReductStore checks the license and reports how much it stores. Your records are never sent, and your devices can go offline in between.",
   },
   {
     question: "When do I need Enterprise?",
     answer: (
       <p>
-        When ReductStore runs on air-gapped sites without internet access, when
-        you buy through an annual contract with invoicing, or when you want us
-        to host it for you. <Link to="/contact">Contact us</Link> for a quote.
-      </p>
-    ),
-  },
-  {
-    question: "How is Pro billed?",
-    answer: `Monthly, based on peak storage during the billing period, with a ${REDUCTSTORE_MIN_TB} TB minimum per device; additional storage is billed per GB. For example, 1.2 TB on one device costs ${formatCurrency(1200 * REDUCTSTORE_PRICING[currency].perGbMonth, currency, 2)}.`,
-  },
-  {
-    question: "When am I charged?",
-    answer: (
-      <p>
-        Automatically at the end of each month, to the saved payment method.
+        When your site has no internet, when you want to pay by yearly invoice,
+        or when you want us to run it. <Link to="/contact">Talk to us</Link>.
       </p>
     ),
   },
   {
     question: "What about VAT?",
-    answer: (
-      <p>
-        VAT at 19% in Germany. EU businesses with a valid VAT ID use the reverse
-        charge mechanism. No German VAT for customers outside the EU.
-      </p>
-    ),
+    answer:
+      "19% in Germany. EU businesses with a valid VAT ID use the reverse charge mechanism. No German VAT for customers outside the EU.",
   },
   {
     question: "How do I cancel?",
     answer: (
       <p>
+        In the{" "}
         {portalUrl ? (
-          <a href={portalUrl}>Manage your subscription</a>
+          <a href={portalUrl}>customer portal</a>
         ) : (
-          "Manage your subscription"
-        )}{" "}
-        through the customer portal. The license stays active until the end of
-        the billing period.
+          "customer portal"
+        )}
+        . The license stays active until the end of the billing period.
       </p>
     ),
   },
   {
-    question: "Which payment methods?",
-    answer: <p>Card, Apple Pay, Google Pay and Link.</p>,
-  },
-  {
-    question: "Does ReductStore Core remain open source?",
+    question: "Does ReductStore remain open source?",
     answer:
-      "Yes. ReductStore Core is distributed under Apache-2.0. The commercial terms apply to ReductStore Pro and its proprietary components.",
-  },
-  {
-    question: "What are Extensions?",
-    answer: (
-      <p>
-        Server-side data processing during queries—e.g., SQL over CSV, JSON, and
-        Parquet (ReductSelect); MCAP/ROS topic filtering (ReductROS).
-      </p>
-    ),
+      "Yes, under Apache 2.0. The commercial terms only apply to what Pro and Enterprise add.",
   },
 ];

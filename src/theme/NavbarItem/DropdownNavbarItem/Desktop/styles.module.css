@@ -84,6 +84,8 @@
   column-gap: 0.75rem;
   row-gap: 0.2rem;
   align-items: center;
+  /* Keeps title and description together next to a taller neighbour */
+  align-content: center;
 }
 
 .withIcon .megaLabel,

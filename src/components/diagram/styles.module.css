@@ -1,0 +1,202 @@
+.section {
+  margin: 6rem 0;
+}
+
+.heading {
+  margin-bottom: 2.5rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+.svg {
+  --line: rgba(43, 5, 72, 0.2);
+  --on-solid: #ffffff;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.phone {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.more {
+  margin: 2.5rem 0 0;
+  text-align: center;
+}
+
+@media (min-width: 997px) {
+  .svg.phone {
+    display: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .section {
+    margin: 4rem 0;
+  }
+
+  .heading {
+    font-size: 1.75rem;
+  }
+
+  .svg.desktop {
+    display: none;
+  }
+
+  .svg.phone {
+    display: block;
+  }
+}
+
+.box {
+  fill: var(--reduct-surface-0);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.group {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.plain > .box {
+  fill: var(--reduct-surface-0);
+}
+
+.soft > .box {
+  fill: var(--reduct-surface-0);
+}
+
+.solid > .box {
+  fill: var(--ifm-color-primary);
+  stroke: none;
+}
+
+.accent > .box {
+  fill: var(--reduct-accent);
+  stroke: none;
+}
+
+.name,
+.rowName {
+  font-family: var(--ifm-font-family-base);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--reduct-primary-text);
+}
+
+.rowName {
+  font-size: 15px;
+}
+
+.rowName.narrow {
+  font-size: 14px;
+}
+
+.noteText,
+.rowNote {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 13px;
+  fill: var(--reduct-dimmed);
+}
+
+.rowNote {
+  font-size: 12px;
+}
+
+.phone .noteText {
+  font-size: 12px;
+}
+
+.solid > .name,
+.solid > .rowName,
+.solid > .noteText,
+.solid > .rowNote {
+  fill: var(--on-solid);
+}
+
+.accent > .name,
+.accent > .noteText {
+  fill: #12011f;
+}
+
+.tip {
+  fill: none;
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solid > .tip {
+  stroke: var(--on-solid);
+}
+
+.icon {
+  color: var(--ifm-color-primary);
+}
+
+.solid > .icon {
+  color: var(--on-solid);
+}
+
+/* A card or a row that leads to a page works like a button: all of it can be
+   clicked, and all of it answers. */
+.link,
+.link:hover,
+.button,
+.button:hover {
+  text-decoration: none;
+}
+
+.link .box,
+.button .box {
+  transition: fill 0.15s;
+}
+
+.link:hover > .solid > .box,
+.link:focus-visible > .solid > .box,
+.button:hover > .solid > .box,
+.button:focus-visible > .solid > .box {
+  fill: #4a1f70;
+}
+
+.button:hover > .plain > .box,
+.button:focus-visible > .plain > .box {
+  fill: #f1ecf7;
+}
+
+.link:hover > .accent > .box,
+.link:focus-visible > .accent > .box {
+  fill: #e3958f;
+}
+
+.link:focus-visible,
+.button:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible > g > .box,
+.button:focus-visible > g > .box {
+  stroke: var(--reduct-accent);
+  stroke-width: 3;
+}
+
+.road {
+  fill: none;
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+}
+
+.arrow {
+  fill: none;
+  stroke: var(--ifm-color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

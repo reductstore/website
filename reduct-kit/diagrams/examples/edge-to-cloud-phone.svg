@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 350 620" width="100%" height="100%">
+  <defs>
+    <style>
+      :root {
+        --card-bg: #FFFFFF;
+        --card-brand: #2B0548;
+        --brand-line: #2B0548;
+        --card-accent: #DB817B;
+        --card-stroke: #333333;
+        --text-main: #333333;
+        --text-muted: #666666;
+        --text-inverse: #FFFFFF;
+        --line: #333333;
+        --zone: #F7F4FA;
+        --label-a: #D5E8D4;
+        --label-a-stroke: #82B366;
+        --label-b: #E1D5E7;
+        --label-b-stroke: #9673A6;
+        --label-c: #F8CECC;
+        --label-c-stroke: #B85450;
+      }
+
+      text {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        white-space: pre;
+      }
+
+      .card-standard { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 2; }
+      .card-brand { fill: var(--card-brand); stroke: var(--card-stroke); stroke-width: 2; }
+      .card-brand-frame { fill: var(--card-bg); stroke: var(--brand-line); stroke-width: 2; }
+      .card-accent { fill: var(--card-accent); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .card-plain { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .zone { fill: var(--zone); stroke: var(--card-stroke); stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .hatch { fill: url(#hatch); stroke: var(--card-stroke); stroke-width: 1.5; }
+      .hatch-line { stroke: var(--line); stroke-width: 1.5; }
+      .record { fill: var(--card-bg); stroke: var(--card-stroke); stroke-width: 1; }
+      .label-a { fill: var(--label-a); stroke: var(--label-a-stroke); }
+      .label-b { fill: var(--label-b); stroke: var(--label-b-stroke); }
+      .label-c { fill: var(--label-c); stroke: var(--label-c-stroke); }
+      .dot { fill: var(--text-muted); }
+
+      .text-zone { font-weight: 700; font-size: 15px; fill: var(--text-main); }
+      .text-title { font-weight: 600; font-size: 18px; fill: var(--text-main); }
+      .text-title-inverse { font-weight: 600; font-size: 18px; fill: var(--text-inverse); }
+      .text-title-brand { font-weight: 700; font-size: 18px; fill: var(--brand-line); }
+      .text-item-brand { font-weight: 700; font-size: 15px; fill: var(--brand-line); }
+      .text-item { font-weight: 600; font-size: 15px; fill: var(--text-main); }
+      .text-item-inverse { font-weight: 600; font-size: 15px; fill: var(--text-inverse); }
+      .text-subtitle { font-size: 14px; fill: var(--text-muted); }
+      .text-subtitle-inverse { font-size: 14px; fill: var(--text-inverse); }
+      .text-bullet { font-size: 15px; fill: var(--text-main); }
+      .text-bullet-inverse { font-size: 15px; fill: var(--text-inverse); }
+      .text-label { font-size: 13px; fill: var(--text-muted); }
+      .text-label-strong { font-size: 13px; font-weight: 700; fill: var(--text-main); }
+      .text-label-inverse { font-size: 13px; fill: var(--text-inverse); }
+      .text-note { font-size: 13px; font-style: italic; fill: var(--text-muted); }
+
+      .connector { stroke: var(--line); stroke-width: 2; fill: none; }
+      .link { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+      .guide { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+      .arrow-head { fill: var(--line); }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head" />
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" class="hatch-line" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="330" height="312" rx="26" class="zone" />
+  <rect x="0" y="370" width="330" height="230" rx="26" class="zone" />
+  <text x="18" y="26" class="text-zone" text-anchor="start">Edge</text>
+  <rect x="18" y="44" width="92" height="58" rx="15" class="card-plain" />
+  <text x="64" y="70" class="text-item" text-anchor="middle">Robot</text>
+  <text x="64" y="89" class="text-label mono" text-anchor="middle">ROS 2</text>
+  <path d="M64,102 L64,136" class="connector" marker-end="url(#arrow)" />
+  <rect x="119" y="44" width="92" height="58" rx="15" class="card-plain" />
+  <text x="165" y="70" class="text-item" text-anchor="middle">PLC</text>
+  <text x="165" y="89" class="text-label mono" text-anchor="middle">MQTT</text>
+  <path d="M165,102 L165,136" class="connector" marker-end="url(#arrow)" />
+  <rect x="220" y="44" width="92" height="58" rx="15" class="card-plain" />
+  <text x="266" y="70" class="text-item" text-anchor="middle">Host</text>
+  <text x="266" y="89" class="text-label mono" text-anchor="middle">metrics</text>
+  <path d="M266,102 L266,136" class="connector" marker-end="url(#arrow)" />
+  <rect x="18" y="140" width="294" height="52" rx="15" class="card-accent" />
+  <text x="165" y="171" class="text-item-inverse" text-anchor="middle">ReductBridge</text>
+  <path d="M165,192 L165,226" class="connector" marker-end="url(#arrow)" />
+  <rect x="65" y="230" width="200" height="62" rx="15" class="card-brand" />
+  <text x="165" y="258" class="text-item-inverse" text-anchor="middle">ReductStore</text>
+  <text x="165" y="277" class="text-label-inverse mono" text-anchor="middle">on local disk</text>
+  <path d="M165,292 L165,410" class="connector" marker-end="url(#arrow)" />
+  <text x="177" y="350" class="text-label-strong" text-anchor="start">replicate by label</text>
+  <text x="18" y="396" class="text-zone" text-anchor="start">Cloud</text>
+  <rect x="65" y="414" width="200" height="62" rx="15" class="card-brand" />
+  <text x="165" y="442" class="text-item-inverse" text-anchor="middle">ReductStore</text>
+  <text x="165" y="461" class="text-label-inverse mono" text-anchor="middle">on S3 or Azure</text>
+  <rect x="18" y="526" width="92" height="58" rx="15" class="card-plain" />
+  <text x="64" y="552" class="text-item" text-anchor="middle">Console</text>
+  <text x="64" y="571" class="text-label mono" text-anchor="middle">browse</text>
+  <path d="M165,476 L165,499 L64,499 L64,522" class="connector" marker-end="url(#arrow)" />
+  <rect x="119" y="526" width="92" height="58" rx="15" class="card-plain" />
+  <text x="165" y="552" class="text-item" text-anchor="middle">Grafana</text>
+  <text x="165" y="571" class="text-label mono" text-anchor="middle">charts</text>
+  <path d="M165,476 L165,499 L165,499 L165,522" class="connector" marker-end="url(#arrow)" />
+  <rect x="220" y="526" width="92" height="58" rx="15" class="card-plain" />
+  <text x="266" y="552" class="text-item" text-anchor="middle">SDKs</text>
+  <text x="266" y="571" class="text-label mono" text-anchor="middle">your code</text>
+  <path d="M165,476 L165,499 L266,499 L266,522" class="connector" marker-end="url(#arrow)" />
+</svg>

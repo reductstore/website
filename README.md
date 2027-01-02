@@ -27,3 +27,9 @@ $ yarn build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
+
+### More
+
+- `DEPLOYMENT.md`: Azure, the forms and the domain
+- `reduct-kit/README.md`: the robot, diagrams, logos and the white paper
+- `AGENTS.md`: rules for contributors and coding agents

@@ -1,128 +1,69 @@
-import React, { JSX } from "react";
-import clsx from "clsx";
-import Layout from "@theme/Layout";
-import Link from "@docusaurus/Link";
-import SimpleHeader from "@site/src/components/shared/SimpleHeader";
-import { LuBot, LuDownload, LuFactory, LuPlane } from "react-icons/lu";
+import React from "react";
+import type { JSX } from "react";
+import ProductPage, { Section } from "@site/src/components/shared/ProductPage";
 import { track } from "@site/src/lib/analytics";
 import styles from "./styles.module.css";
 
-const PDF = "/pdf/whitepaper/ReductStore_WhitePaper.pdf";
+const PDF = "/pdf/whitepaper/Reduct_WhitePaper.pdf";
 
-const insidePages = [
+const pages = [
   {
-    src: require("@site/static/img/whitepaper/page-3.webp").default,
-    caption: "Benchmarks vs. MinIO and TimescaleDB",
-    page: 3,
+    src: require("@site/static/img/whitepaper/page-4.webp").default,
+    caption: "One path for all data",
+    page: 4,
   },
   {
     src: require("@site/static/img/whitepaper/page-7.webp").default,
-    caption: "The reduction strategy",
+    caption: "Robust on every device",
     page: 7,
   },
   {
-    src: require("@site/static/img/whitepaper/page-11.webp").default,
-    caption: "Industrial IoT dashboards",
-    page: 11,
+    src: require("@site/static/img/whitepaper/page-8.webp").default,
+    caption: "From one robot to a fleet",
+    page: 8,
   },
 ];
 
-const coveredUseCases = [
-  { icon: LuBot, title: "Robotics", data: "cameras, LiDAR, ROS topics" },
-  {
-    icon: LuFactory,
-    title: "Industrial IoT",
-    data: "PLCs over MQTT, vibration",
-  },
-  { icon: LuPlane, title: "Drones", data: "offline missions, sync later" },
-];
-
-const onDownload = (how: "download" | "read") => () =>
-  track("whitepaper_download", { how });
+const read = () => track("whitepaper_download", { how: "read" });
 
 export default function WhitePaper(): JSX.Element {
   return (
-    <Layout
-      title="White Paper"
-      description="Read the ReductStore white paper: a data backbone for robotics and industrial IoT, with the architecture, benchmarks, and robotics, IIoT, and drone use cases."
+    <ProductPage
+      title="White paper"
+      description="The Reduct white paper: how to record, keep, send and query terabytes of data from robots and machines. With benchmarks and examples."
+      name="White paper"
+      headline="The data backbone for robots and machines"
+      intro="How to record, keep, send and query terabytes of data from robots and machines."
+      primary={{
+        label: "Read the PDF",
+        to: `pathname://${PDF}`,
+        onClick: read,
+      }}
+      secondary={{ label: "See the benchmarks", to: "/compare" }}
     >
-      <main>
-        <SimpleHeader pageTitle="White Paper" />
-        <div className={clsx("container", styles.whitePaperContainer)}>
-          <p className={styles.lead}>
-            A data backbone for robotics and industrial IoT. Capture everything
-            raw at the edge, reduce it on the way to the next tier, and extract
-            it to any format or query it with SQL.
-          </p>
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Use cases covered</h2>
-            <ul className={styles.highlights}>
-              {coveredUseCases.map(({ icon: Icon, title, data }) => (
-                <li key={title}>
-                  <span className={styles.useCaseIcon}>
-                    <Icon />
-                  </span>
-                  <span className={styles.useCaseTitle}>{title}</span>
-                  <span className={styles.highlightLabel}>{data}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Look inside</h2>
-            <ul className={styles.inside}>
-              {insidePages.map((page) => (
-                <li key={page.caption}>
-                  <a
-                    href={`${PDF}#page=${page.page}`}
-                    target="_blank"
-                    rel="noopener"
-                    onClick={onDownload("read")}
-                  >
-                    <img
-                      src={page.src}
-                      alt={`White paper page ${page.page}: ${page.caption}`}
-                      loading="lazy"
-                    />
-                    <span>{page.caption}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className={styles.section}>
-            <div className={styles.actions}>
-              <a
-                className="button button--primary button--lg"
-                href={PDF}
-                download
-                onClick={onDownload("download")}
-              >
-                <LuDownload aria-hidden="true" className={styles.icon} />
-                Download PDF
-              </a>
-              <a
-                className="button button--secondary button--lg"
-                href={PDF}
-                target="_blank"
-                rel="noopener"
-                onClick={onDownload("read")}
-              >
-                Read in browser
-              </a>
-            </div>
-            <p className={styles.meta}>PDF · 13 pages · 1 MB · 2026 edition</p>
-          </section>
-
-          <p className={styles.contact}>
-            Questions about your architecture?{" "}
-            <Link to="/architecture-review">Book an architecture review</Link>{" "}
-            or <Link to="/contact">contact us</Link>.
-          </p>
+      <Section title="Look inside">
+        <div>
+          <ul className={styles.inside}>
+            {pages.map(({ src, caption, page }) => (
+              <li key={page}>
+                <a
+                  href={`${PDF}#page=${page}`}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={read}
+                >
+                  <img
+                    src={src}
+                    alt={`White paper page ${page}: ${caption}`}
+                    loading="lazy"
+                  />
+                  <span>{caption}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </Layout>
+      </Section>
+    </ProductPage>
   );
 }

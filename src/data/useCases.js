@@ -1,77 +1,30 @@
-// Shared by the homepage use case tiles and the navbar Use Cases menu.
+// Shared by the homepage tiles and the Use Cases menu.
 // Icons are react-icons/lu names resolved in src/data/icons.ts.
+// The pages are in src/pages/use-cases.
 const useCases = [
   {
-    title: "Industrial Edge",
-    link: "/blog/daq-manufacture-system",
-    icon: "LuFactory",
-    data: "PLCs, vibration, DAQ",
-  },
-  {
     title: "Mobile Robots",
-    link: "/blog/database-for-robotics",
-    icon: "LuRoute",
-    data: "LiDAR scans, cameras",
-  },
-  {
-    title: "ROS Robots",
-    link: "/docs/ros",
+    link: "/use-cases/mobile-robots",
     icon: "LuBot",
-    data: "ROS 1, ROS 2, MCAP",
+    data: "ROS, cameras, lidar",
   },
   {
-    title: "Physical AI",
-    link: "/blog/database-for-robotics",
-    icon: "LuBrainCircuit",
-    data: "episodes for training",
-  },
-  {
-    title: "Drones and Defense",
-    link: "/blog/air-gapped-drone-data",
-    icon: "LuPlane",
-    data: "air-gapped, sync later",
+    title: "Industrial Edge",
+    link: "/use-cases/industrial-edge",
+    icon: "LuFactory",
+    data: "PLCs, vibration, MQTT",
   },
   {
     title: "Computer Vision",
-    link: "/blog/computer-vision-applications",
+    link: "/use-cases/computer-vision",
     icon: "LuCamera",
-    data: "frames, detections",
+    data: "Images, detections, video",
   },
   {
-    title: "H.264 Video Storage",
-    link: "/blog/store-h264-camera-stream-export-mp4",
-    icon: "LuVideo",
-    data: "camera streams, MP4",
-  },
-  {
-    title: "Vibration Data",
-    link: "/blog/how-to-store-vibration-sensor-data",
-    icon: "LuActivity",
-    data: "waveforms, FIFO",
-  },
-  {
-    title: "MQTT Data Storage",
-    link: "/blog/advice/database/mqtt-data-storage",
-    icon: "LuRadioTower",
-    data: "topics, IIoT",
-  },
-  {
-    title: "Kafka Data Sink",
-    link: "/blog/tutorial/datastreaming/kafka/data-sink-guide",
-    icon: "LuLayers",
-    data: "partitions, sink",
-  },
-  {
-    title: "Anomaly Detection",
-    link: "/blog/computer-vision/edge-computing/ai/Implementing-open-source-ai-anomaly-detection",
-    icon: "LuScanSearch",
-    data: "images, scores",
-  },
-  {
-    title: "PyTorch Data Streaming",
-    link: "/blog/ai/datastreaming/pytorch/implement-database-data-streaming-pytorch",
-    icon: "LuBrain",
-    data: "datasets, DataLoader",
+    title: "Drones and Defense",
+    link: "/use-cases/drones-and-defense",
+    icon: "LuPlane",
+    data: "Offline, sync later",
   },
 ];
 

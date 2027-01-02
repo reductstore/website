@@ -17,13 +17,22 @@ const DoNotSell: React.FC = () => {
 
   return (
     <div>
-      <a
-        href="javascript:void(0)"
+      <button
+        type="button"
         onClick={handleClick}
-        style={{ fontWeight: "bold" }}
+        style={{
+          padding: 0,
+          border: 0,
+          background: "none",
+          color: "var(--ifm-link-color)",
+          font: "inherit",
+          fontWeight: "bold",
+          textAlign: "left",
+          cursor: "pointer",
+        }}
       >
         Do Not Sell or Share My Personal Information
-      </a>
+      </button>
       {message && <p style={{ color: "gray", marginTop: "10px" }}>{message}</p>}
     </div>
   );

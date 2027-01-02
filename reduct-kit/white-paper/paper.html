@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reduct white paper: the data backbone for robots and machines</title>
+<meta name="author" content="ReductSoftware UG"><style>{{css}}</style></head><body>
+
+<section class="page cover">
+<div class="mark"><img src="{{mark}}" alt="">Reduct</div>
+<h1>The data backbone for <span>robots</span> and <span>machines</span></h1>
+<p>How to record, keep, send and query terabytes of telemetry, logs, images and lidar.</p>
+<div class="art">{{art}}</div>
+<div class="date"><b>White paper</b> · January 2027 · reduct.so</div>
+</section>
+
+<section class="page">
+<h2>In short</h2>
+<p class="lead">A robot or a machine can record more in a day than its network can carry and its disk can hold. The data that explains a fault is in there, but it is hard to find.</p>
+<p>Reduct is a set of open source tools for this data. ReductBridge collects it on the device. ReductStore keeps it there, by time and label, and never needs a network to do so. Only the records you choose go on to your server or the cloud. You find any moment again with one query, from one robot or from all of them.</p>
+<div class="box"><b>Four ideas behind it</b>
+<ul><li><b>Every device works on its own.</b> It records and answers queries without a network.</li>
+<li><b>Storage stays under control.</b> You set a volume. The oldest data makes room for the new.</li>
+<li><b>One store for all data.</b> Telemetry, logs, images and lidar share one time axis.</li>
+<li><b>It is yours.</b> The core is open source. It runs on your devices, your servers and your cloud account.</li></ul></div>
+<h3 class="toch">Contents</h3>
+<table class="toc">{{toc}}</table>
+</section>
+
+<section class="page" id="problem">
+<h2>Too much data, too many kinds</h2>
+<p>A mobile robot has cameras, lidar, an inertial sensor, a controller and logs. A production machine has vibration sensors, a PLC and a camera for quality control. Each source writes in its own format and at its own speed.</p>
+<div class="two nums"><div><b>14 TB a day</b><span>One autonomous vehicle that records everything all day <a href="https://arxiv.org/abs/2511.19453">[1]</a></span></div><div><b>3.3 TB a day</b><span>One robot in a data collection fleet, by a planning model from 2026 <a href="https://arxiv.org/abs/2609.16705">[2]</a></span></div></div>
+<p>Most teams start with one of three setups. Each one solves a part.</p>
+<table><tr><th>Setup</th><th>Good at</th><th>Where it gets hard</th></tr>
+<tr><td><b>Files</b>, such as rosbag, MCAP or CSV</td><td>Recording everything, simple tools</td><td>You search by file name. To see one minute, you copy and open the whole file. Your own script has to keep the disk free.</td></tr>
+<tr><td><b>Object storage</b></td><td>Large files, low price in the cloud</td><td>An object has a name, not a time. Millions of small records mean millions of requests.</td></tr>
+<tr><td><b>Time series database</b></td><td>Numbers, charts, SQL</td><td>Images and lidar do not fit. They go to a second system.</td></tr></table>
+<p>So many teams run two systems and write code to keep them in step: an object in one, its time and name in the other. That code runs on every device, and it has to handle a full disk and a lost network as well.</p>
+<h3>What the device needs</h3>
+<ul><li>Record small and large data, with the time of each record.</li><li>Keep working when the network is gone, for a minute or for a week.</li><li>Never depend on somebody who cleans up the disk.</li><li>Send little, and send the right things.</li><li>Give back one moment from all sources, without a download of everything else.</li></ul>
+<p class="refs">[1] Wang et al., AVS: A Computational and Hierarchical Storage System for Autonomous Vehicles, 2025. [2] The Robot Data Factory, 2026, appendix B.</p>
+</section>
+
+<section class="page" id="backbone">
+<h2>One path for all data</h2>
+<p>Reduct is made of small parts that work together. Each one also works alone.</p>
+<figure>{{fig platform}}</figure>
+<table class="steps"><tr><th>Step</th><th>What happens</th><th class="w">With</th></tr>
+<tr><td><b>Collect</b></td><td>Read ROS, MQTT, HTTP or the host, and add labels.</td><td class="w">ReductBridge</td></tr>
+<tr><td><b>Store</b></td><td>Keep every record with its time and labels, on the device.</td><td class="w" rowspan="4">ReductStore</td></tr>
+<tr><td><b>Retain</b></td><td>Stay within a quota. Compress or delete by age.</td></tr>
+<tr><td><b>Replicate</b></td><td>Send the records that match to a server or the cloud.</td></tr>
+<tr><td><b>Query</b></td><td>Ask by time range and label, and get only what matches.</td></tr>
+<tr><td><b>Operate</b></td><td>Browse, script and watch.</td><td class="w">ReductConsole, ReductCLI, Grafana</td></tr></table>
+<p>The same ReductStore runs on the device, on a server and in the cloud. A query that works on the robot also works on the server. There is no second format on the way and no import step.</p>
+<div class="box"><b>Start small.</b> One ReductStore on one machine is a complete setup. Add ReductBridge when you do not want to write code, and a second ReductStore when you want the data in one place.</div>
+</section>
+
+<section class="page" id="collect">
+<h2>Collect: from the sensor to a record</h2>
+<div class="two"><div><p><b>ReductBridge</b> runs next to your data source. One file says what to read, which labels to add and where to write.</p></div><figure class="mini">{{fig collect}}</figure></div>
+<table><tr><th>Input</th><th>What it does</th></tr>
+<tr><td><b>ROS 1 and ROS 2</b></td><td>Subscribes to topics. Message fields can become labels, and the schema is kept with the data.</td></tr>
+<tr><td><b>MQTT</b></td><td>Subscribes to v3 and v5 topics. Labels come from JSON, Protobuf or MQTT properties.</td></tr>
+<tr><td><b>HTTP</b></td><td>Asks an endpoint on a fixed interval, for example a gateway.</td></tr>
+<tr><td><b>Shell</b></td><td>Runs a command on a fixed interval and stores its output.</td></tr>
+<tr><td><b>Host metrics</b></td><td>Stores CPU, memory and disk use as JSON.</td></tr></table>
+<pre><em># part of reduct-bridge.toml: what goes where, with which label</em>
+[pipelines.telemetry]
+remote = "local"
+inputs = ["ros_local"]
+labels = [
+  { static = { source = "robot" }, to = "*" }
+]</pre>
+<h3>From your own code</h3>
+<p>There are client SDKs for Python, JavaScript, Go, Rust and C++, and an HTTP API for everything else. On a Zenoh network, ReductStore can subscribe directly.</p>
+<h3>Labels are the plan for later</h3>
+<p>A label is a short name and value next to the data: the zone, the job, the part number, the result of a check. You decide with labels what to send and what to find. A good first set is small: where, what, and whether something went wrong.</p>
+</section>
+
+<section class="page" id="store">
+<h2>Store: every record has a time and labels</h2>
+<p>ReductStore is a time indexed object store. It has three levels, and you need no schema to start.</p>
+<table><tr><th>Level</th><th>What it is</th><th>Example</th></tr>
+<tr><td><b>Bucket</b></td><td>A place with its own quota and access rights</td><td class="m">robot</td></tr>
+<tr><td><b>Entry</b></td><td>One stream of data, such as a topic or a sensor</td><td class="m">camera/front</td></tr>
+<tr><td><b>Record</b></td><td>One piece of data of any type and size, with a time in microseconds and labels</td><td class="m">a JPEG, zone=dock</td></tr></table>
+<figure>{{fig moment}}<figcaption>Four sources of a mobile robot on one time axis. The query <code>zone = dock</code> returns the coral records, from all four.</figcaption></figure>
+<h3>Why it is fast with small and large records</h3>
+<p>Small records are the hard case for files and object storage: each one costs a file or a request. ReductStore packs records into blocks, by default up to 1024 records or 64 MB. A small index by time says which block to open. A query for one minute opens the blocks of that minute and leaves the rest on the disk.</p>
+<p>New records first go to a log on the disk, so the block does not have to be written again for each one. After a power cut, ReductStore reads that log and continues.</p>
+<h3>Your data stays as it is</h3>
+<p>ReductStore does not change what you write. A JPEG stays a JPEG and a ROS message stays a ROS message. If a format needs a schema, it is stored once per entry and travels with the data.</p>
+</section>
+
+<section class="page" id="device">
+<h2>Robust on every device</h2>
+<p>Each device runs its own ReductStore. It does not wait for a server, and a fault on one device does not touch the others.</p>
+<div class="two scenes"><figure class="mini">{{fig retain}}<figcaption>A quota by volume: the oldest record makes room.</figcaption></figure><figure class="mini">{{fig replicate}}<figcaption>Only the records with the label go on.</figcaption></figure></div>
+<h3>Storage under control</h3>
+<p>Give each bucket a quota that fits the disk. When it is full, the oldest data makes room for the new. This works for a week and for years, and also when a camera suddenly produces ten times more. Lifecycle policies work next to the quota. They compress or delete records after a set age, for all entries or only for some.</p>
+<h3>Offline is normal</h3>
+<p>Records are written to the local disk first. Replication keeps a list of what still has to go out. When the network is gone, the list grows. When it is back, sending continues where it stopped. If the device stays offline so long that the quota is reached, the oldest records go, sent or not. So choose the quota for the longest time offline you expect.</p>
+<h3>Send what matters</h3>
+<p>A replication task has a list of entries and a condition. Three examples:</p>
+<table><tr><th>What you want</th><th>How</th></tr>
+<tr><td>The seconds around a fault</td><td>Send the records with the label <code>fault = true</code>, and add <code>#ctx_before</code> and <code>#ctx_after</code> for the time before and after</td></tr>
+<tr><td>A preview of the camera</td><td>Send one image every ten seconds</td></tr>
+<tr><td>Logs always, lidar never</td><td>Choose the entries by name</td></tr></table>
+<p>The device sends, and nobody has to reach into it. That fits robots and machines behind a firewall. A task sends new records from the moment you create it. You copy older ones with ReductCLI.</p>
+</section>
+
+<section class="page" id="fleet">
+<h2>From one robot to a fleet</h2>
+<p>On the server, all robots can write to one bucket. Each one puts its own name in front of its entries, so nothing gets mixed up.</p>
+<figure class="fleet">{{fleet}}</figure>
+<pre><em># on robot 1: send the records with a fault to the fleet server</em>
+await client.create_replication("to-fleet", ReplicationSettings(
+    src_bucket="robot",
+    dst_bucket="fleet",
+    dst_host="https://fleet.example.com",
+    dst_token=token,
+    dst_prefix="robot-1",
+    when={"&amp;fault": {"$eq": True}},
+))</pre>
+<pre><em># on the server: the front cameras of all robots, in one query</em>
+async for record in bucket.query("*/camera/front", start, stop):
+    print(record.entry, record.timestamp, record.size)</pre>
+<h3>Three places, the same store</h3>
+<figure>{{fig places}}</figure>
+<p>The further the data travels, the less of it there is. The device keeps everything for some days. Central storage keeps the interesting part for weeks or months. The cloud keeps what you need for training, analysis or audits. You can stop at any of the three.</p>
+</section>
+
+<section class="page" id="query">
+<h2>Query: ask for the moment you need</h2>
+<p>A query has a time range and a condition. The condition works on labels and can also thin out the data. The same language is used in replication, so what you try in a query you can use to send.</p>
+<div class="qa"><pre><em># strong vibration, one record every 30 seconds</em>
+when = {"$each_t": "30s", "&amp;rms": {"$gt": 0.8}}
+
+async for record in bucket.query(
+    "vibration", start, stop, when=when
+):
+    print(record.timestamp, record.labels["rms"])</pre><pre><em>answer</em>
+1790786100000000 0.922
+1790786130000000 0.922
+1790786160000000 0.923
+...</pre></div>
+<p>You read the answer record by record. A program with little memory can go through a very large time range.</p>
+<h3>Look inside the records</h3>
+<p>Extensions run inside a query and change what you get back. The stored data stays as it was. Three come with Reduct Pro:</p>
+<table><tr><th>Extension</th><th>What it does</th></tr>
+<tr><td><b>ReductSelect</b></td><td>Runs SQL on CSV, JSON, Parquet and Protobuf records. Many small records can become one table. You get CSV, JSON or Parquet.</td></tr>
+<tr><td><b>ReductROS</b></td><td>Reads ROS messages. You get JSON, with raw images as JPEG inside, or an MCAP file to open in Foxglove.</td></tr>
+<tr><td><b>ReductVideo</b></td><td>Cuts a clip out of a stored H.264 stream. You get an MP4 file.</td></tr></table>
+<div class="two sel"><figure class="mini">{{fig select}}</figure><div><p>Extensions can be chained: read a field out of ROS messages, then run SQL on it, in one query.</p><p>You can also write your own in Rust. The interface is open source. It is still young and can change.</p></div></div>
+</section>
+
+<section class="page" id="operate">
+<h2>Operate it the way you work</h2>
+<div class="tools"><div><h3>ReductConsole, in the browser</h3><p>It comes with ReductStore, so there is nothing to install. Search by time and label, preview images and logs, export a record, or share a link that expires. Set quotas, replication and access.</p></div>
+<div><h3>ReductCLI, in the terminal</h3><p>For scripts and agents. Copy data between a device and the cloud, export one moment to files, and manage buckets and tokens.</p></div></div>
+<pre><em># export one moment to a folder</em>
+reduct-cli cp local/robot ./export --when '{"&amp;zone": {"$eq": "dock"}}'
+
+<em># copy only what is new to another ReductStore</em>
+reduct-cli cp local/robot cloud/robot --from-last
+
+<em># a token for an agent: reads one bucket, ends after a day</em>
+reduct-cli token create local/agent --read-bucket robot --expires-in 1d</pre>
+<h3>Grafana, on a dashboard</h3>
+<p>Our plugin reads labels and records from ReductStore. Dashboards and alerts use the same query as your code, without a second store in between.</p>
+<h3>The tools you already have</h3>
+<table><tr><th>For</th><th>Use</th></tr>
+<tr><td>A look at robot data</td><td>Foxglove, with an MCAP file from ReductROS</td></tr>
+<tr><td>Training</td><td>PyTorch, with records streamed from the Python SDK</td></tr>
+<tr><td>Dashboards and alerts</td><td>Grafana, with our plugin</td></tr>
+<tr><td>Anything else</td><td>Five SDKs or the HTTP API</td></tr></table>
+<h3>Safe by default, open to check</h3>
+<p>Access tokens allow to read or write per bucket. They can expire and can be limited to IP addresses. ReductStore serves HTTPS with your certificate, and an audit log keeps API requests with the token and the result. The code is on GitHub.</p>
+</section>
+
+<section class="page" id="speed">
+<h2>Speed, from small to large</h2>
+<p>We measured records per second for writing and reading, with random data on one machine with an NVMe drive. The longest bar is the fastest system.</p>
+<h3>Write</h3>{{write}}
+<h3>Read</h3>{{read}}
+<div class="box"><b>How to read this.</b> MongoDB reads records of 1 MB faster than ReductStore. Your disk, record size, network and the version of each system change the result. The code is public, so run it on your own hardware: <a href="https://reduct.so/compare#speed">reduct.so/compare</a></div>
+</section>
+
+<section class="page" id="cloud">
+<h2>Scale it in the cloud</h2>
+<p>With Reduct Pro, ReductStore keeps its data in S3, Azure Blob Storage or S3 compatible storage such as MinIO. The local disk becomes a cache for recent data.</p>
+<figure>{{fig cluster}}<figcaption>A central site with a standby node. It runs on your servers or in the cloud.</figcaption></figure>
+<h3>High availability</h3>
+<p>Two nodes share one storage. The active one reads and writes. The standby one waits and takes over when the active one stops. A load balancer sends each request to the active one. More nodes can answer queries, so a large analysis does not slow down recording.</p>
+<h3>What it means for the bill</h3>
+<p>Object storage is cheap for large objects and expensive for small ones, because every write is a paid request. Take 100 records a second of 64 KB each:</p>
+<table><tr><th></th><th class="n">One object per record</th><th class="n">ReductStore, blocks of 64 MB</th></tr>
+<tr><td>Data per month</td><td class="n">{{tb}} TB</td><td class="n">{{tb}} TB</td></tr>
+<tr><td>Write requests per month</td><td class="n">{{put1}} million</td><td class="n">{{put2}}</td></tr>
+<tr><td>Cost of these requests at $0.005 per 1,000</td><td class="n">${{usd1}}</td><td class="n">{{usd2}}</td></tr></table>
+<p class="small">A calculation, not a measurement. It counts one request per block and leaves out index files and retries. The Reduct Pro license is extra: $18 per TB and month. For your own numbers, use the calculator on <a href="https://reduct.so/pricing">reduct.so/pricing</a>.</p>
+<p>The larger saving is often in time. You run one system instead of a database, a bucket and the code between them.</p>
+</section>
+
+<section class="page" id="practice">
+<h2>In practice</h2>
+<p>The setup is the same each time: record on the device, label, send on what matters. What changes is the data and the label.</p>
+<div class="case"><div class="pic">{{fig c_robot}}</div><div><h3>Mobile robots</h3><p>Every ROS message is its own record. After a fault, ReductROS exports that minute for Foxglove, not a whole recording.</p><dl><div><dt>Records</dt><dd>ROS topics, cameras, lidar, logs</dd></div><div><dt>Label</dt><dd><code>fault = true</code></dd></div><div><dt>Goes on</dt><dd>The seconds around a fault</dd></div></dl></div></div>
+<div class="case"><div class="pic">{{fig c_factory}}</div><div><h3>Machines in a factory</h3><p>Keep the full vibration signal, not only its average. Write the average to a label, and ask for the raw signal when it looks wrong.</p><dl><div><dt>Records</dt><dd>Vibration, PLC data, images</dd></div><div><dt>Label</dt><dd><code>rms = 0.92</code></dd></div><div><dt>Goes on</dt><dd>The signal where the average is too high</dd></div></dl></div></div>
+<div class="case"><div class="pic">{{fig c_vision}}</div><div><h3>Computer vision</h3><p>Store the image and write the result of the model to its labels. All images with a low score are one query away.</p><dl><div><dt>Records</dt><dd>Images, results of the model</dd></div><div><dt>Label</dt><dd><code>score = 0.41</code></dd></div><div><dt>Goes on</dt><dd>Images with a low score, for training</dd></div></dl></div></div>
+<div class="case last"><div class="pic">{{fig c_drone}}</div><div><h3>Drones</h3><p>There is often no network in the air. The drone records to its own disk, and sends when it is back at the ground station.</p><dl><div><dt>Records</dt><dd>Video, telemetry, logs</dd></div><div><dt>Label</dt><dd><code>event = landing</code></dd></div><div><dt>Goes on</dt><dd>The events you chose, after the flight</dd></div></dl></div></div>
+</section>
+
+<section class="page" id="start">
+<h2>Start with one machine</h2>
+<pre>docker run -p 8383:8383 -v reduct-data:/data \
+  -e RS_API_TOKEN="my-token" reduct/store:latest</pre>
+<p>Then open <code>http://localhost:8383</code> in your browser and sign in with the token. That is ReductConsole. The guide takes you to your first record: <a href="https://reduct.so/docs/getting-started">reduct.so/docs/getting-started</a></p>
+<h3>A good first week</h3>
+<ol><li>Pick one machine and one question, such as: what happened before the fault?</li><li>Record two or three sources with ReductBridge or an SDK. Add one label for the fault.</li><li>Set a quota that leaves room on the disk.</li><li>Unplug the network for an hour and check that nothing is missing.</li><li>Send only the records with the fault to a second ReductStore.</li></ol>
+<h3>Open source first</h3>
+<table class="plans"><tr><th>Plan</th><th>What you get</th><th>Price</th></tr>
+<tr><td><b>Reduct Open Source</b></td><td>ReductStore, ReductBridge, ReductConsole, ReductCLI, the Grafana plugin and five SDKs</td><td>Free</td></tr>
+<tr><td><b>Reduct Pro</b></td><td>Storage on S3 and Azure, high availability, ReductSelect, ReductROS and ReductVideo. The license is checked once a day.</td><td>First instance free up to 1 TB, then €15 or $18 per TB and month</td></tr>
+<tr><td><b>Reduct Enterprise</b></td><td>Pro for air gapped sites, with an SLA and setup by our engineers. Run by you or by us.</td><td>Yearly contract</td></tr></table>
+<p class="small">ReductStore and ReductBridge are Apache 2.0, ReductConsole and the Grafana plugin are MIT, ReductCLI is MPL 2.0. Prices from January 2027, without VAT.</p>
+<div class="end"><div><b>Try it</b><a href="https://reduct.so">reduct.so</a></div><div><b>Look at live data</b><a href="https://play.reduct.store">play.reduct.store</a></div><div><b>Read the code</b><a href="https://github.com/reductstore">github.com/reductstore</a></div><div><b>Talk to us</b><a href="https://reduct.so/contact">reduct.so/contact</a></div></div>
+</section>
+</body></html>

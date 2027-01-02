@@ -3,62 +3,63 @@ import type { JSX } from "react";
 import clsx from "clsx";
 import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
-import HomepageFeatures from "../components/homepage/HomepageFeatures";
-import HomepageChapters from "../components/homepage/HomepageChapters";
-import HomepageTestimonials from "../components/homepage/HomepageTestimonials";
-import HomepageCTA from "../components/homepage/HomepageCTA";
-import HomepageBenefits from "../components/homepage/HomepageBenefits";
-import HomepageArchitecture from "../components/homepage/HomepageArchitecture";
-import HomepageUseCase from "../components/homepage/HomepageUseCase";
+import HomepageSteps from "../components/homepage/HomepageSteps";
+import HomepageProof from "../components/homepage/HomepageProof";
+import HomepageNext from "../components/homepage/HomepageNext";
+import HomepagePlatform from "../components/homepage/HomepagePlatform";
+import HomepageFleet from "../components/homepage/HomepageFleet";
+import HomepageQuery from "../components/homepage/HomepageQuery";
+import HomepageSpeed from "../components/homepage/HomepageSpeed";
+import HomepageStart from "../components/homepage/HomepageStart";
 import styles from "./index.module.css";
-import HomepageStats from "../components/homepage/HomepageStats";
-import HomepagePartners from "../components/homepage/HomepagePartners";
-import HomepageCompanies from "../components/homepage/HomepageCompanies";
 
 const description =
-  "Time series object storage for robotics and industrial IoT. Store images, LiDAR, logs and telemetry of any size, query by time and labels, and replicate to the cloud.";
+  "ReductStore keeps terabytes of telemetry, logs, images and lidar for robotics and industrial IoT. Robust at the edge, scalable in the cloud, open source.";
 
-const siteUrl = "https://www.reduct.store";
-const organizationId = `${siteUrl}/#organization`;
+function structuredData(siteUrl: string): object {
+  const organizationId = `${siteUrl}/#organization`;
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": organizationId,
-      name: "ReductStore",
-      legalName: "ReductSoftware UG",
-      url: siteUrl,
-      logo: `${siteUrl}/img/logo.svg`,
-      sameAs: [
-        "https://github.com/reductstore",
-        "https://www.linkedin.com/company/reductstore",
-        "https://www.youtube.com/@ReductStore",
-        "https://community.reduct.store",
-      ],
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${siteUrl}/#software`,
-      name: "ReductStore",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Linux, macOS, Windows",
-      description,
-      url: siteUrl,
-      license: "https://www.apache.org/licenses/LICENSE-2.0",
-      sameAs: ["https://github.com/reductstore/reductstore"],
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "EUR",
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: "Reduct",
+        alternateName: "ReductStore",
+        legalName: "ReductSoftware UG",
+        url: siteUrl,
+        logo: `${siteUrl}/img/logo.svg`,
+        sameAs: [
+          "https://github.com/reductstore",
+          "https://www.linkedin.com/company/reductstore",
+          "https://www.youtube.com/@ReductStore",
+          "https://community.reduct.store",
+        ],
       },
-      publisher: { "@id": organizationId },
-    },
-  ],
-};
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteUrl}/#software`,
+        name: "ReductStore",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Linux, macOS, Windows",
+        description,
+        url: siteUrl,
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        sameAs: ["https://github.com/reductstore/reductstore"],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "EUR",
+        },
+        publisher: { "@id": organizationId },
+      },
+    ],
+  };
+}
 
 function HomepageHeader() {
   return (
@@ -70,8 +71,10 @@ function HomepageHeader() {
           <span className={styles.heroAccent}>machines</span>
         </h1>
         <p className={clsx("hero__subtitle", styles.heroSubTitle)}>
-          Store images, telemetry and logs on the machine. Replicate what
-          matters to the cloud. Query it from any app.
+          Store terabytes of telemetry, logs, images and lidar.{" "}
+          <br className={styles.wideBreak} />
+          Robust at the edge, scalable in the cloud, fast to query, simple to
+          install.
         </p>
         <div className={styles.buttonContainer}>
           <Link
@@ -82,13 +85,26 @@ function HomepageHeader() {
           </Link>
           <Link
             className={clsx("button button--lg", styles.buttonSecondary)}
-            to="/whitepaper"
+            to="https://github.com/reductstore"
           >
-            White paper
+            GitHub
           </Link>
         </div>
-        <p className={styles.heroFootnote}>Open source core · Apache 2.0</p>
+        <p className={styles.heroOpen}>Open source · Apache 2.0</p>
       </div>
+      <picture>
+        <source
+          media="(prefers-reduced-motion: reduce)"
+          srcSet={useBaseUrl("/img/landing/hero-reduct-still.svg")}
+        />
+        <img
+          className={styles.heroPicture}
+          src={useBaseUrl("/img/landing/hero-reduct.svg")}
+          alt="A small robot drives to a robot arm, gets a record, brings it back to the ReductStore rack and lifts it into an empty slot"
+          width={1200}
+          height={400}
+        />
+      </picture>
     </header>
   );
 }
@@ -99,28 +115,21 @@ export default function Home(): JSX.Element {
     <Layout title={siteConfig.tagline} description={description}>
       <Head>
         <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+          {JSON.stringify(structuredData(siteConfig.url))}
         </script>
       </Head>
       <HomepageHeader />
       <main>
         <div className="container">
-          <HomepageArchitecture />
-          <hr className={styles.industrialHr} />
-          <HomepageBenefits />
-          <hr className={styles.industrialHr} />
-          <HomepageStats />
-          <HomepageTestimonials />
-          <HomepageCompanies />
-          <HomepagePartners />
-          <hr className={styles.industrialHr} />
-          <HomepageFeatures />
-          <hr className={styles.industrialHr} />
-          <HomepageChapters />
-          <hr className={styles.industrialHr} />
-          <HomepageUseCase />
+          <HomepageSteps />
+          <HomepageQuery />
+          <HomepageSpeed />
+          <HomepageProof />
+          <HomepagePlatform />
+          <HomepageFleet />
+          <HomepageNext />
         </div>
-        <HomepageCTA />
+        <HomepageStart />
       </main>
     </Layout>
   );

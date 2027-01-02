@@ -1,0 +1,23 @@
+.section {
+  margin: 5rem 0;
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  text-align: center;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin: 2rem 0 0;
+}
+
+@media (max-width: 996px) {
+  .title {
+    font-size: 1.75rem;
+  }
+}

@@ -1,29 +1,25 @@
+import React from "react";
 import type { JSX } from "react";
-import clsx from "clsx";
-import Layout from "@theme/Layout";
-import SimpleHeader from "@site/src/components/shared/SimpleHeader";
-import { PricingComparison } from "@site/src/components/shared/PricingTable";
 import CurrencySwitch from "@site/src/components/shared/CurrencySwitch";
+import { PricingComparison } from "@site/src/components/shared/PricingTable";
+import ProductPage from "@site/src/components/shared/ProductPage";
+import { ACCOUNT_URL } from "@site/src/lib/links";
 import styles from "../styles.module.css";
 
 export default function PricingDetails(): JSX.Element {
   return (
-    <Layout
-      title="Pricing details"
-      description="Compare the ReductStore Free, Pro, and Enterprise plans."
+    <ProductPage
+      title="Compare the plans"
+      description="Compare Reduct Open Source, Reduct Pro and Reduct Enterprise: features, support and prices."
+      name="Compare the plans"
+      intro="Open source is the full store for your devices. Pro adds S3 and Azure, high availability, SQL, ROS and video. Enterprise adds air gapped sites and an SLA."
+      primary={{ label: "Use Pro", to: ACCOUNT_URL }}
+      secondary={{ label: "Talk to us", to: "/contact" }}
     >
-      <main>
-        <SimpleHeader pageTitle="Pricing details" />
-        <section className="container">
-          <p className={clsx(styles.introText, styles.detailsIntro)}>
-            Compare plans and choose the best fit for your deployment.
-          </p>
-          <div className={styles.detailsCurrency}>
-            <CurrencySwitch />
-          </div>
-          <PricingComparison />
-        </section>
-      </main>
-    </Layout>
+      <div className={styles.currency}>
+        <CurrencySwitch />
+      </div>
+      <PricingComparison />
+    </ProductPage>
   );
 }

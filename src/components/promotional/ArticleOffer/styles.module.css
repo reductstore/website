@@ -1,0 +1,95 @@
+.card {
+  margin: 3rem 0 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: var(--reduct-surface-0);
+  border: 1px solid var(--reduct-line);
+}
+
+.card p {
+  margin: 0;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.kind {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ifm-heading-color);
+}
+
+.text {
+  color: var(--reduct-dimmed);
+}
+
+/* In the free space below the table of contents. */
+.side {
+  position: fixed;
+  bottom: 24px;
+  z-index: 100;
+  width: 240px;
+  margin: 0;
+  padding: 1rem;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    visibility 300ms;
+}
+
+.shown {
+  visibility: visible;
+  opacity: 1;
+}
+
+.side .kind {
+  padding-right: 2rem;
+}
+
+.side .title {
+  font-size: 1rem;
+}
+
+.side .text,
+.side a {
+  font-size: 0.9rem;
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  color: var(--ifm-color-primary);
+  background: none;
+  cursor: pointer;
+}
+
+@media (max-width: 996px) {
+  .side {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+}

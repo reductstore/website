@@ -1,6 +1,6 @@
 import BlogPostItem from "@theme-original/BlogPostItem";
 import SocialShareBar from "@site/src/components/promotional/SocialShareBar";
-import SlidingBanner from "@site/src/components/promotional/SlidingBanner";
+import ArticleOffer from "@site/src/components/promotional/ArticleOffer";
 // import BlogForm from "@site/src/components/forms/BlogForm";
 import DiscourseComments from "./DiscourseComments";
 import { useLocation } from "@docusaurus/router";
@@ -22,12 +22,12 @@ export default function BlogPostItemWrapper(props) {
     !isBlogPage &&
     !isAuthorPage &&
     !isTagPage;
-  const isCraBlog = pagePath.includes("cra-compliant-robotics-data-storage");
   return (
     <>
       <BlogPostItem {...props} />
       {isSpecificBlogPost && (
         <>
+          <ArticleOffer />
           <SocialShareBar frontMatter={frontMatter} />
           {/* <BlogForm elementId="blog-form" frontMatter={frontMatter} /> */}
           <div className={styles.commentsContainer}>
@@ -38,17 +38,6 @@ export default function BlogPostItemWrapper(props) {
               embedUrl={`https://www.reduct.store${pagePath}`}
             />
           </div>
-          {isCraBlog ? (
-            <SlidingBanner
-              image="/img/checklist/checklist.png"
-              title="CRA Compliance Checklist"
-              subtitle="For Robotics Fleets"
-              linkTo="/cra-checklist"
-              linkText="Download Now →"
-            />
-          ) : (
-            <SlidingBanner />
-          )}
         </>
       )}
     </>

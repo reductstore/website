@@ -1,12 +1,7 @@
 .tabs {
   flex-wrap: wrap;
-  justify-content: center;
-}
-
-.tabsItemActive {
-  border-bottom: 3px solid var(--ifm-color-primary);
 }
 
 .tabContent {
-  padding: 1rem;
+  padding-top: 1rem;
 }

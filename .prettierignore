@@ -16,3 +16,5 @@ cmake-*
 target/
 docs/reduct-bridge
 venv/
+reduct-kit/catalogue.html
+reduct-kit/white-paper/paper.html

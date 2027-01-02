@@ -1,0 +1,50 @@
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--reduct-line);
+  border-radius: 12px;
+  scroll-margin-top: 5rem;
+}
+
+.scene {
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.scene svg {
+  height: 300px;
+}
+
+.rule h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.rule p {
+  margin: 0;
+}
+
+.rule .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 996px) {
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scene svg {
+    height: auto;
+  }
+}
